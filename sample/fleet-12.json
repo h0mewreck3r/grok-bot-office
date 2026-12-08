@@ -1,0 +1,240 @@
+{
+  "nowIso": "2026-12-07T18:00:00+00:00",
+  "settings": {
+    "hosting": "static",
+    "refreshMode": "ondemand",
+    "timedEveryHours": 4,
+    "wakingHours": {
+      "start": "07:00",
+      "end": "22:00"
+    },
+    "scheduleTimes": [
+      "08:30",
+      "13:00",
+      "18:30"
+    ],
+    "scheduleDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "privacy": "private",
+    "timezone": "UTC",
+    "thresholds": {
+      "workingMinutes": 10,
+      "screenMaxMinutes": 180,
+      "coffeeMaxMinutes": 360
+    },
+    "pagePollMinutes": 5
+  },
+  "bots": [
+    {
+      "id": "research",
+      "name": "Research Bot",
+      "role": "Finds sources",
+      "minutesAgo": 2,
+      "lastActivityKind": "chat",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "Saved a reading list",
+      "avatar": null
+    },
+    {
+      "id": "inbox",
+      "name": "Inbox Bot",
+      "role": "Sorts incoming notes",
+      "minutesAgo": 4,
+      "lastActivityKind": "chat",
+      "waiting": true,
+      "waitingOn": "Which note should be pinned",
+      "waitingAsked": "Mon Dec 7, 5:56 PM UTC",
+      "activityLine": "Waiting on a pin choice",
+      "avatar": null
+    },
+    {
+      "id": "draft",
+      "name": "Draft Bot",
+      "role": "Writes first drafts",
+      "minutesAgo": 6,
+      "lastActivityKind": "routine",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "Finished a draft outline",
+      "avatar": null
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar Bot",
+      "role": "Watches the schedule",
+      "minutesAgo": 40,
+      "lastActivityKind": "chat",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "Moved a hold to Thursday",
+      "avatar": null
+    },
+    {
+      "id": "notes",
+      "name": "Notes Bot",
+      "role": "Keeps meeting notes",
+      "minutesAgo": 90,
+      "lastActivityKind": "routine",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "Filed the Monday notes",
+      "avatar": null
+    },
+    {
+      "id": "clip",
+      "name": "Clip Bot",
+      "role": "Saves clippings",
+      "minutesAgo": 120,
+      "lastActivityKind": "file",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "Stored three clippings",
+      "avatar": null
+    },
+    {
+      "id": "digest",
+      "name": "Digest Bot",
+      "role": "Sends a daily digest",
+      "minutesAgo": 200,
+      "lastActivityKind": "routine",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "Morning digest went out",
+      "avatar": null
+    },
+    {
+      "id": "travel",
+      "name": "Travel Bot",
+      "role": "Compares trip options",
+      "minutesAgo": 240,
+      "lastActivityKind": "chat",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "Listed two train times",
+      "avatar": null
+    },
+    {
+      "id": "library",
+      "name": "Library Bot",
+      "role": "Tracks reading",
+      "minutesAgo": 300,
+      "lastActivityKind": "file",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "Shelved a finished book",
+      "avatar": null
+    },
+    {
+      "id": "archive",
+      "name": "Archive Bot",
+      "role": "Files old threads",
+      "minutesAgo": 800,
+      "lastActivityKind": "chat",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "Archived last month",
+      "avatar": null
+    },
+    {
+      "id": "standup",
+      "name": "Standup Bot",
+      "role": "Collects status lines",
+      "minutesAgo": 2000,
+      "lastActivityKind": "routine",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "No standup today",
+      "avatar": null
+    },
+    {
+      "id": "ping",
+      "name": "Ping Bot",
+      "role": "Checks links",
+      "minutesAgo": 3000,
+      "lastActivityKind": "chat",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "All sample links answered",
+      "avatar": null
+    }
+  ],
+  "usage": {
+    "available": true,
+    "sample": true,
+    "weeklyUsedPct": 42,
+    "grokBotPct": 18,
+    "sharedNote": "Weekly limit is shared with other apps on the plan",
+    "resetIso": "2026-12-14T18:00:00+00:00",
+    "byBot": [
+      [
+        "Research Bot",
+        8
+      ],
+      [
+        "Draft Bot",
+        4
+      ],
+      [
+        "Inbox Bot",
+        3
+      ],
+      [
+        "Calendar Bot",
+        2
+      ],
+      [
+        "Notes Bot",
+        1
+      ]
+    ],
+    "basis": "sample"
+  },
+  "chart": {
+    "sample": true,
+    "labels": [
+      "7 AM",
+      "8 AM",
+      "9 AM",
+      "10 AM",
+      "11 AM",
+      "12 PM",
+      "1 PM",
+      "2 PM",
+      "3 PM",
+      "4 PM",
+      "5 PM",
+      "6 PM"
+    ],
+    "values": [
+      0,
+      1,
+      0,
+      2,
+      1,
+      3,
+      2,
+      4,
+      1,
+      0,
+      2,
+      3
+    ]
+  }
+}

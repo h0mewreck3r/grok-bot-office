@@ -1,0 +1,3 @@
+stop early and post nothing if nothing changed since the last run
+
+Follow the refresh-office skill. Load the saved settings. Rebuild the office from the fleet. If nothing changed, stop and post nothing. If bots moved, waiting changed, or usage changed, update the Library page or the static data file and still post nothing. Post a chat message only when the refresh failed, or when the user is in this conversation and asked you something.

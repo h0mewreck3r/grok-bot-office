@@ -1,0 +1,46 @@
+{
+  "nowIso": "2026-12-07T18:00:00+00:00",
+  "settings": {
+    "hosting": "static",
+    "refreshMode": "ondemand",
+    "timedEveryHours": 4,
+    "wakingHours": {
+      "start": "07:00",
+      "end": "22:00"
+    },
+    "scheduleTimes": [
+      "08:30",
+      "13:00",
+      "18:30"
+    ],
+    "scheduleDays": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri"
+    ],
+    "privacy": "private",
+    "timezone": "UTC",
+    "thresholds": {
+      "workingMinutes": 10,
+      "screenMaxMinutes": 180,
+      "coffeeMaxMinutes": 360
+    },
+    "pagePollMinutes": 5
+  },
+  "bots": [
+    {
+      "id": "research",
+      "name": "Research Bot",
+      "role": "Finds sources",
+      "minutesAgo": 2,
+      "lastActivityKind": "chat",
+      "waiting": false,
+      "waitingOn": "",
+      "waitingAsked": "",
+      "activityLine": "Saved a reading list",
+      "avatar": null
+    }
+  ]
+}
