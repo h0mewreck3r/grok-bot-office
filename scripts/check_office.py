@@ -22,7 +22,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from build_office_data import SnapshotError, build_office, room_rules  # noqa: E402
+from build_office_data import SnapshotError, _safe_avatar, build_office, room_rules  # noqa: E402
 from sample_data import fleet  # noqa: E402
 
 TEXT_SUFFIXES = {".md", ".py", ".tsx", ".ts", ".html", ".json", ".js", ".txt", ".css", ".gitignore"}
@@ -340,6 +340,19 @@ def test_files_and_phrases() -> None:
         on_disk = json.loads((ROOT / "sample" / name).read_text())
         if on_disk != fleet(count):
             fail(f"sample/{name} does not match the generator")
+    demo_snap = fleet(12)
+    if demo_snap["usage"].get("sample") is not True:
+        fail("demo usage flag should stay sample")
+    for index, bot in enumerate(demo_snap["bots"]):
+        path = f"avatars/a{index + 1:02d}.png"
+        if bot["avatar"] != path or _safe_avatar(bot["avatar"]) != path:
+            fail(f"{bot['name']} avatar should be the safe sample path {path}")
+        if not (ROOT / "sample" / "avatars" / f"a{index + 1:02d}.png").is_file():
+            fail(f"missing sample avatar file for {path}")
+    built_avatars = {bot["id"]: bot["avatar"] for bot in public(build_office(demo_snap)[0])["bots"]}
+    for bot in demo_snap["bots"]:
+        if built_avatars[bot["id"]] != bot["avatar"]:
+            fail(f"build dropped the avatar for {bot['name']}")
     office = json.loads((ROOT / "site/office-data.json").read_text())
     fresh = public(build_office(fleet(12))[0])
     if office != fresh:
@@ -427,6 +440,16 @@ def render_page() -> None:
     work = Path(tempfile.mkdtemp(prefix="office-render-"))
     site = work / "site"
     shutil.copytree(ROOT / "site", site)
+    # The page loads avatars/<file>. Sample art lives in sample/avatars, so the
+    # demo render copies a01.png..a12.png into the temporary site.
+    avatar_dir = site / "avatars"
+    avatar_dir.mkdir(exist_ok=True)
+    for index in range(1, 13):
+        name = f"a{index:02d}.png"
+        src = ROOT / "sample" / "avatars" / name
+        if not src.is_file():
+            fail(f"demo render is missing sample/avatars/{name}")
+        shutil.copyfile(src, avatar_dir / name)
     (site / "preview-1.json").write_text(json.dumps(one))
     (site / "preview-25.json").write_text(json.dumps(many))
     (site / "preview-timed.json").write_text(json.dumps(timed_data))
