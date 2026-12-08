@@ -40,7 +40,7 @@
       "waitingOn": "",
       "waitingAsked": "",
       "activityLine": "Saved a reading list",
-      "avatar": null
+      "avatar": "avatars/a01.png"
     },
     {
       "id": "inbox",
@@ -52,7 +52,7 @@
       "waitingOn": "Which note should be pinned",
       "waitingAsked": "Mon Dec 7, 5:56 PM UTC",
       "activityLine": "Waiting on a pin choice",
-      "avatar": null
+      "avatar": "avatars/a02.png"
     },
     {
       "id": "draft",
@@ -64,7 +64,7 @@
       "waitingOn": "",
       "waitingAsked": "",
       "activityLine": "Finished a draft outline",
-      "avatar": null
+      "avatar": "avatars/a03.png"
     },
     {
       "id": "calendar",
@@ -76,7 +76,7 @@
       "waitingOn": "",
       "waitingAsked": "",
       "activityLine": "Moved a hold to Thursday",
-      "avatar": null
+      "avatar": "avatars/a04.png"
     },
     {
       "id": "notes",
@@ -88,7 +88,7 @@
       "waitingOn": "",
       "waitingAsked": "",
       "activityLine": "Filed the Monday notes",
-      "avatar": null
+      "avatar": "avatars/a05.png"
     },
     {
       "id": "clip",
@@ -100,7 +100,7 @@
       "waitingOn": "",
       "waitingAsked": "",
       "activityLine": "Stored three clippings",
-      "avatar": null
+      "avatar": "avatars/a06.png"
     },
     {
       "id": "digest",
@@ -112,7 +112,7 @@
       "waitingOn": "",
       "waitingAsked": "",
       "activityLine": "Morning digest went out",
-      "avatar": null
+      "avatar": "avatars/a07.png"
     },
     {
       "id": "travel",
@@ -124,7 +124,7 @@
       "waitingOn": "",
       "waitingAsked": "",
       "activityLine": "Listed two train times",
-      "avatar": null
+      "avatar": "avatars/a08.png"
     },
     {
       "id": "library",
@@ -136,7 +136,7 @@
       "waitingOn": "",
       "waitingAsked": "",
       "activityLine": "Shelved a finished book",
-      "avatar": null
+      "avatar": "avatars/a09.png"
     },
     {
       "id": "archive",
@@ -148,7 +148,7 @@
       "waitingOn": "",
       "waitingAsked": "",
       "activityLine": "Archived last month",
-      "avatar": null
+      "avatar": "avatars/a10.png"
     },
     {
       "id": "standup",
@@ -160,7 +160,7 @@
       "waitingOn": "",
       "waitingAsked": "",
       "activityLine": "No standup today",
-      "avatar": null
+      "avatar": "avatars/a11.png"
     },
     {
       "id": "ping",
@@ -172,7 +172,7 @@
       "waitingOn": "",
       "waitingAsked": "",
       "activityLine": "All sample links answered",
-      "avatar": null
+      "avatar": "avatars/a12.png"
     }
   ],
   "usage": {

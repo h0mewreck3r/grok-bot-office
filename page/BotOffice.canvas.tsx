@@ -167,7 +167,7 @@ const OFFICE = (
       "lastIso": "2026-12-07T04:40:00+00:00",
       "lastMs": 1796618400000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a10.png",
       "home": 0,
       "color": "#22d3ee"
     },
@@ -186,7 +186,7 @@ const OFFICE = (
       "lastIso": "2026-12-07T17:20:00+00:00",
       "lastMs": 1796664000000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a04.png",
       "home": 1,
       "color": "#f472b6"
     },
@@ -205,7 +205,7 @@ const OFFICE = (
       "lastIso": "2026-12-07T16:00:00+00:00",
       "lastMs": 1796659200000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a06.png",
       "home": 2,
       "color": "#facc15"
     },
@@ -224,7 +224,7 @@ const OFFICE = (
       "lastIso": "2026-12-07T14:40:00+00:00",
       "lastMs": 1796654400000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a07.png",
       "home": 3,
       "color": "#4ade80"
     },
@@ -243,7 +243,7 @@ const OFFICE = (
       "lastIso": "2026-12-07T17:54:00+00:00",
       "lastMs": 1796666040000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a03.png",
       "home": 4,
       "color": "#a78bfa"
     },
@@ -262,7 +262,7 @@ const OFFICE = (
       "lastIso": "2026-12-07T17:56:00+00:00",
       "lastMs": 1796666160000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a02.png",
       "home": 5,
       "color": "#60a5fa"
     },
@@ -281,7 +281,7 @@ const OFFICE = (
       "lastIso": "2026-12-07T13:00:00+00:00",
       "lastMs": 1796648400000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a09.png",
       "home": 6,
       "color": "#2dd4bf"
     },
@@ -300,7 +300,7 @@ const OFFICE = (
       "lastIso": "2026-12-07T16:30:00+00:00",
       "lastMs": 1796661000000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a05.png",
       "home": 7,
       "color": "#a3e635"
     },
@@ -319,7 +319,7 @@ const OFFICE = (
       "lastIso": "2026-12-05T16:00:00+00:00",
       "lastMs": 1796486400000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a12.png",
       "home": 8,
       "color": "#e879f9"
     },
@@ -338,7 +338,7 @@ const OFFICE = (
       "lastIso": "2026-12-07T17:58:00+00:00",
       "lastMs": 1796666280000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a01.png",
       "home": 9,
       "color": "#38bdf8"
     },
@@ -357,7 +357,7 @@ const OFFICE = (
       "lastIso": "2026-12-06T08:40:00+00:00",
       "lastMs": 1796546400000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a11.png",
       "home": 10,
       "color": "#fda4af"
     },
@@ -376,7 +376,7 @@ const OFFICE = (
       "lastIso": "2026-12-07T14:00:00+00:00",
       "lastMs": 1796652000000,
       "basis": "verified",
-      "avatar": null,
+      "avatar": "avatars/a08.png",
       "home": 11,
       "color": "#c4b5fd"
     }

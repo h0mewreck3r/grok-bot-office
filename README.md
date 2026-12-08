@@ -4,9 +4,9 @@ A Grok Bot that draws your own bots as a small 3D isometric office and keeps the
 
 Each bot sits in a room based on how recently it was active. Desks mean working now, or waiting on you (orange halo). The screen room, coffee bar, and lounge are the older rooms. Bots glide between seats. Speech bubbles fade in and out. A bot list, a recent activity list, a usage screen, and an activity chart sit around the floor. The static page has a day and night toggle.
 
-![Sample Bot Office, fake bots only](docs/demo-office.png)
+![Sample Bot Office, sample art on fake bots](docs/demo-office.png)
 
-The picture above is the sample fleet (Research Bot, Inbox Bot, and the rest). The usage number on that demo is fake and marked Sample. A real install reads your fleet and your plan. If usage cannot be read, the screen says so and shows no percent.
+The picture above is the sample fleet (Research Bot, Inbox Bot, and the rest). The demo avatars are sample art, and installs use each user's own bot pictures. The usage number on that demo is fake and marked Sample. A real install reads your fleet and your plan. If usage cannot be read, the screen says so and shows no percent.
 
 This office is one floor, built for **fewer than 20 bots**. Past that, extra bots stay in the side list instead of breaking the layout. There is no second floor.
 

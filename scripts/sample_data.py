@@ -45,7 +45,7 @@ def _settings(**overrides):
     return base
 
 
-def _bot(row):
+def _bot(row, avatar=None):
     bid, name, role, minutes, kind, waiting, waiting_on, line = row
     return {
         "id": bid,
@@ -57,7 +57,7 @@ def _bot(row):
         "waitingOn": waiting_on,
         "waitingAsked": "Mon Dec 7, 5:56 PM UTC" if waiting else "",
         "activityLine": line,
-        "avatar": None,
+        "avatar": avatar,
     }
 
 
@@ -111,10 +111,17 @@ def fleet(n=12, **setting_overrides):
                 f"Sample task {i}",
             )
         )
+    # The committed 12-bot demo uses sample/avatars/a01.png..a12.png in CORE order.
+    # The path is avatars/<file>, which is the form _safe_avatar keeps.
+    demo_avatars = n == 12
+    bots = []
+    for index, row in enumerate(rows[:n]):
+        avatar = f"avatars/a{index + 1:02d}.png" if demo_avatars else None
+        bots.append(_bot(row, avatar))
     snap = {
         "nowIso": NOW,
         "settings": _settings(**setting_overrides),
-        "bots": [_bot(r) for r in rows[:n]],
+        "bots": bots,
     }
     if n == 12 and setting_overrides.get("privacy", "private") == "private" and "refreshMode" not in setting_overrides:
         snap["usage"] = _usage_sample()
