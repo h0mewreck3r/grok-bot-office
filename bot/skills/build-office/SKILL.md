@@ -13,7 +13,7 @@ Defaults, if they say "defaults":
 - Private
 - Room times: working 10 minutes, screen room through 3 hours (180 minutes), coffee bar through 6 hours (360 minutes), lounge after that
 - Open request: working for 30 minutes, then waiting on the user
-- Page re-read: 5 minutes, and only when the office is the static site
+- Page re-read: 1 minute (the open page re-reads the file every 60 seconds), and only when the office is the static site
 - Time zone: the account zone you detected. Show it. Do not offer a city list.
 
 If they skip hosting, publish the flat Library page and leave the page re-read off the fact.
@@ -85,11 +85,12 @@ If you cannot run the script, fill the same office-data shape by hand. Rules tha
 - Working now means age ≤ `workingMinutes`, or a fresh open request inside `openRequestWorkingMinutes`. Waiting on the user also means the desk, with the orange halo.
 - Otherwise screen while age ≤ `screenMaxMinutes`, coffee while age ≤ `coffeeMaxMinutes`, else lounge.
 - Reject thresholds unless `workingMinutes < screenMaxMinutes < coffeeMaxMinutes`.
-- Legend strings come from those numbers. Do not hard-code "3 hours" if the user changed it.
+- Legend strings come from those numbers. Do not hard-code "3 hours" or "10 minutes" if the user changed it. The script writes them into `rooms`; the page shows exactly those.
 - Private bubbles are only: Working, Recently active, Taking a break, Quiet, Waiting on you.
 - At most 20 bots on the floor. Room caps: desks 14 (6 chairs and 8 standing), screen 10, coffee 9, lounge 7. Anyone past that has `onFloor: false` and shows in the side list.
 - Stable order is by id. Do not shuffle seats every refresh.
 - Orange is only for waiting. Do not paint a bot orange as their normal color.
+- Do not add activities to the data. The static page runs the treadmill, dart board and ping-pong table itself (idle bots only, 20 to 60 s apart, about 60 s each, 1 + 1 + 2 spots, at most 4 at once, off with reduced motion).
 - If usage has no numeric weekly percent, `available` is false and the screen shows the reason. No placeholder percent.
 
 ## Publish
@@ -114,7 +115,7 @@ Cloudflare Pages Direct Upload. Download the zip and unzip it. Open Workers & Pa
 
 Library page, only if they skipped hosting: publish `page/BotOffice.canvas.tsx` with the page tool you have. Replace the data block only. The sample names must be gone. Say this page is a snapshot and has no page re-read setting. Do not attach a zip.
 
-In that same built message, name the four room lines, the privacy mode, and the refresh mode. On a static office, also name the page re-read interval. Office settings: they change them by telling you in this chat, for example "set the coffee bar to 8 hours", "switch to full detail", "refresh only when I ask". Remind them it is one floor for fewer than 20 bots.
+In that same built message, name the four room lines, the privacy mode, and the refresh mode. On a static office, also name the page re-read interval and say in one line that idle bots sometimes play on the treadmill, dart board or ping-pong table, which is animation only. Office settings: they change them by telling you in this chat, for example "set the coffee bar to 8 hours", "switch to full detail", "refresh only when I ask". Remind them it is one floor for fewer than 20 bots.
 
 ## Routines
 
@@ -125,3 +126,16 @@ Timed or scheduled: create one routine. Its instruction is the file `bot/routine
 stop early and post nothing if nothing changed since the last run
 
 Timed: every `timedEveryHours`, and only inside `wakingHours` when those are set. Scheduled: the times on the days. One routine, not one per bot.
+
+## Optional room watcher (static office only)
+
+Do not set it up during first setup. If the user later asks for room moves closer to real time, follow the persona section "Optional room watcher" and the README section "Change-triggered room publishing":
+
+1. Keep the snapshot and state in `work/` (`work/snapshot.json`, `work/office-state.json`) and build with `--state work/office-state.json`.
+2. Copy `scripts/room-watch.example.json` to `work/office-watch.json`. Set `publish` to the same deploy command you use (the placeholder is refused). Add a `check` command if you have one. Leave `needsYou` on unless they say no.
+3. Run `python3 scripts/room_watch.py --config work/office-watch.json --once` and read the dry run.
+4. Start it with `nohup python3 scripts/room_watch.py --config work/office-watch.json >/dev/null 2>&1 &` from a shell that already has the deploy variables. Stop: `--stop`.
+5. From then on, wrap your own deploys in `flock work/office-publish.lock ...`.
+6. Two failed publishes in a row stop it (`STOPPED publishing` in `work/room-watch.log`). Report that in one line; `--resume` clears it.
+
+It is not a routine and spends no tokens.

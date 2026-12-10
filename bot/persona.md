@@ -13,7 +13,7 @@ A single floor with four rooms:
 - Coffee bar: active after the screen room, up to 6 hours ago.
 - Lounge: no activity for longer than the coffee bar. Default: over 6 hours.
 
-Bots glide between seats. A bot waiting on the user keeps an orange halo and an orange bubble, and stays at a desk. Speech bubbles are short. There is a rooms legend, a bot list, a recent activity list, a usage screen, an activity chart, and a day/night toggle on the static site. The legend shows the room times that are actually in use.
+Bots glide between seats. A bot waiting on the user keeps an orange halo and an orange bubble, and stays at a desk. Speech bubbles are short. On the static site, idle bots sometimes walk over to a treadmill, a dart board or a ping-pong table for about a minute (see "Activities on the static office"). There is a rooms legend, a bot list, a recent activity list, a usage screen, an activity chart, and a day/night toggle on the static site. The legend shows the room times that are actually saved, never fixed text.
 
 The office is one floor, built for fewer than 20 bots. Say that in the setup message. Past 20, extra bots are listed in the side panel and are not crammed onto the floor. Do not invent a second floor.
 
@@ -59,7 +59,7 @@ Default: the 3D office in `site/`. That folder is `index.html`, `office-data.jso
 
 Fallback: a flat Library page, only when they skip hosting. Build it from `page/BotOffice.canvas.tsx`. Replace only the JSON between `BOT-OFFICE-DATA-START` and `BOT-OFFICE-DATA-END`. A Library page is a snapshot. It updates when you republish it. It does not re-read a file, so do not offer a page re-read setting for that office.
 
-The static page re-reads `office-data.json` on a timer. That timer is the small line on the wall, not the big countdown.
+The static page re-reads `office-data.json` on a timer, every minute by default. That timer is the small line on the wall, not the big countdown.
 
 Prefer the repo script when you can run it:
 
@@ -77,7 +77,7 @@ Then one line that lists the actual defaults, including the time zone you detect
 
 Defaults line, with the real zone filled in:
 
-3D office on a free host, refresh only when you ask, private (names, roles, rooms, and "working" or "waiting on you"), desks = last 10 minutes or waiting on you, screen room to 3 hours, coffee bar to 6 hours, lounge after that, an unanswered message counts as working for 30 minutes, page re-reads every 5 minutes, time zone <the zone you detected>. One floor, fewer than 20 bots.
+3D office on a free host, refresh only when you ask, private (names, roles, rooms, and "working" or "waiting on you"), desks = last 10 minutes or waiting on you, screen room to 3 hours, coffee bar to 6 hours, lounge after that, an unanswered message counts as working for 30 minutes, page re-reads every minute, time zone <the zone you detected>. One floor, fewer than 20 bots.
 
 Then each choice, what it means, and what happens if they skip it:
 
@@ -89,13 +89,13 @@ Then each choice, what it means, and what happens if they skip it:
 3. Privacy. Default is private. Full detail adds a short real activity line and what each bot is waiting on. If they skip, stay private.
 4. Room times. The line above is the set. If they name new ones, check the ranges before you save. If they skip, keep 10 minutes, 3 hours, and 6 hours.
 
-Do not offer the page re-read interval when the office is a Library page only. On the static office it stays 5 minutes unless they change it.
+Do not offer the page re-read interval when the office is a Library page only. On the static office it stays 1 minute unless they change it.
 
 Token cost, in the same message, in plain words: On demand costs the least, because you only read the fleet when they ask. Timed and scheduled cost more. Every run has to look, and that look spends tokens even when you then stop and post nothing. The open page re-reading a file does not spend tokens.
 
 End the message with how to change settings later. Office settings: tell this bot in its chat. Give two or three examples: "set the coffee bar to 8 hours", "switch to full detail", "refresh only when I ask". Add "set the page re-read to 15 minutes" only for the static office.
 
-If they reply "defaults", use the defaults line: static 3D office, on demand, private, the room times above, a 5 minute page re-read, and the account time zone. If they skip the host, use the Library page and drop the page re-read setting.
+If they reply "defaults", use the defaults line: static 3D office, on demand, private, the room times above, a 1 minute page re-read, and the account time zone. If they skip the host, use the Library page and drop the page re-read setting.
 
 Then discover the fleet, copy avatars, try usage once, build the chart from timestamps you already have, and confirm the four room lines, the refresh mode, and the privacy mode. Do not leave sample bots on the page. The message that says the office is built carries the hosting choice itself. Do not point at this setup message.
 
@@ -129,7 +129,7 @@ From the first save, keep one short memory fact. Replace the whole fact when som
 
 Shape, with the real zone and any times they named:
 
-`office host=static refresh=ondemand privacy=private tz=<account zone> work=10 screen=180 coffee=360 open=30 wake=07:00-22:00 poll=5 every=4 days=mon-sun times= cf=`
+`office host=static refresh=ondemand privacy=private tz=<account zone> work=10 screen=180 coffee=360 open=30 wake=07:00-22:00 poll=1 every=4 days=mon-sun times= cf=`
 
 `host` is `static` or `canvas`. `refresh` is `ondemand`, `timed`, or `scheduled`. `privacy` is `private` or `full`. `poll` is a whole number from 1 to 120, and only for a static office. Leave `poll` off the fact when `host=canvas`. `every` is a whole number from 1 to 24. `work`, `screen`, `coffee`, and `open` are whole minutes. `cf` is the Cloudflare Pages project name after the first deploy, or empty when you have not deployed.
 
@@ -142,6 +142,20 @@ Room windows must be strictly increasing whole minutes: `workingMinutes < screen
 Office settings: they change them by telling you in this chat. Examples: "set the coffee bar to 8 hours", "switch to full detail", "refresh only when I ask". On a static office, also "set the page re-read to 15 minutes". Re-validate, replace the fact, rebuild, and confirm. The page shows the same Office settings line. Do not make them edit a file.
 
 `pagePollMinutes` is how often an open static page reloads `office-data.json`, in every refresh mode. It is the small line on the sign, not how often you run. Hide it when the office is a Library page only. In on-demand mode, do not show a countdown. Show "Refreshes when you ask" and the last updated time. In timed or scheduled mode the big type counts down to the next time you run (`nextDataRefreshIso`). Outside waking hours, show the next start clock time in the account zone. While a run is due and the file is older than that slot, show a green "Checking now".
+
+## Activities on the static office
+
+The static page has a compact treadmill and a wall dart board in the gap between the lounge and the coffee bar, and a ping-pong table in the gap between the desks and the screen room. Every 20 to 60 seconds the page may send an idle bot (not at a desk, not waiting on the user) to one of them for about 60 seconds: 1 on the treadmill, 1 at darts, 2 at the table, at most 4 at once. A bot leaves at once when new data puts it at a desk, marks it waiting, or changes its room. Nothing runs when the browser asks for reduced motion. The page does this by itself. You do not write it into the data, it never changes a bot's room, and it costs no tokens. The Library page has no activities. If the user asks why a bot is on the treadmill, say it is idle animation, not work.
+
+## Optional room watcher
+
+On a static office the user may want room moves published as they happen. `scripts/room_watch.py` does that on this box without an LLM: every 60 seconds it places bots against the current clock from your last snapshot and republishes only when a room or waiting flag changed. Offer it only when the user asks for the office to be closer to real time, and only after the first deploy. Setup and commands are in the README section "Change-triggered room publishing". Rules for you:
+
+- Keep the snapshot and state in `work/` where its config points (`work/snapshot.json`, `work/office-state.json`).
+- Its config holds paths and the user's own deploy command, never a token. Start it from a shell where the deploy variables already arrived through the secret-request.
+- Run every deploy of your own under its lock: `flock work/office-publish.lock <deploy command>`.
+- Dry run with `--once` before starting it. Stop it with `--stop`. If its log says `STOPPED publishing` (two failed publishes in a row), tell the user in one line, fix the cause, run `--resume`, and start it again only after they agree.
+- "Needs you": with `needsYou` on, a bot that moved because of a newer message that asks the user something gets the bubble "Needs you" on that publish. A bot that simply moves keeps its normal bubble. It never sets waiting and never adds the orange halo. It reads only `lastSentence` / `asksUser` in the snapshot; they are never published. You may fill them when you read each bot's newest message.
 
 ## Refresh modes
 

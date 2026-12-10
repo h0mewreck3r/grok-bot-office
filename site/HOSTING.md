@@ -67,9 +67,17 @@ Publish directory `site`. No build command. The bot does not deploy to Netlify. 
 
 The Night / Day button is stored in this browser only.
 
-Pin the refresh sign (on the left wall, over the coffee bar) to change how often this browser re-reads `office-data.json`. The page re-reads on that interval in every mode. That does not change the bot's saved settings until you tell the bot. The big type is the next bot run. In on-demand mode it says "Refreshes when you ask" and does not count down. The usage monitor is on the back wall, left of the activity chart. That chart is filled from activity times the bot already read.
+The open page re-reads `office-data.json` every minute by default (`pagePollMinutes: 1`), so a fresh publish shows up within about a minute without reloading. Pin the refresh sign (on the left wall, over the coffee bar) to change how often this browser re-reads it. The page re-reads on that interval in every mode. That does not change the bot's saved settings until you tell the bot. The big type is the next bot run. In on-demand mode it says "Refreshes when you ask" and does not count down. The usage monitor is on the back wall, left of the activity chart. That chart is filled from activity times the bot already read.
 
 Office settings: tell the bot in its chat. For example, "set the coffee bar to 8 hours", "switch to full detail", "refresh only when I ask".
+
+## Activities
+
+The page itself runs the treadmill, the dart board (both in the gap between the lounge and the coffee bar) and the ping-pong table (between the desks and the screen room). Idle bots drop by for about a minute, at most 4 at once, and head back as soon as new data puts them at a desk, marks them waiting, or changes their room. Nothing to host or configure, no bot tokens. Browsers set to reduce motion show no activities.
+
+## Change-triggered publishing (optional)
+
+To publish room moves as they happen instead of only on the bot's refresh, run `scripts/room_watch.py` on the same box that deploys. Copy `scripts/room-watch.example.json`, set the paths, and set `publish` to your own deploy command, for example `npx --yes wrangler pages deploy ../site --project-name YOUR_PROJECT_NAME --branch main` with `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` already in the environment of the shell that starts it. A `check` command such as a `curl` of the live URL is optional. Wrap the bot's own deploys in the same lock: `flock <lock> <deploy command>`. Dry run with `--once`, start with `nohup ... &`, stop with `--stop`. Two failed publishes in a row stop it until you run `--resume`. Details and the optional "Needs you" bubble: README, "Change-triggered room publishing".
 
 ## What not to publish
 

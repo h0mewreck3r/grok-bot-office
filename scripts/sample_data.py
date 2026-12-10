@@ -39,7 +39,7 @@ def _settings(**overrides):
             "screenMaxMinutes": 180,
             "coffeeMaxMinutes": 360,
         },
-        "pagePollMinutes": 5,
+        "pagePollMinutes": 1,
     }
     base.update(overrides)
     return base

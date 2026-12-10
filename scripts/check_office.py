@@ -312,7 +312,7 @@ def test_files_and_phrases() -> None:
         fail("routine prompt must start with the stop-early line")
     if routine.splitlines()[0] not in persona:
         fail("persona should quote the stop-early line")
-    for needle in ("ondemand", "private", "10 minutes", "3 hours", "6 hours", "5 minute"):
+    for needle in ("ondemand", "private", "10 minutes", "3 hours", "6 hours", "1 minute"):
         if needle not in persona:
             fail(f"persona missing setup default {needle!r}")
     if "read-only" not in persona.lower() and "Read-only" not in persona:
@@ -426,6 +426,15 @@ def test_forbidden() -> None:
         fail("owner-specific text:\n  " + "\n  ".join(hits))
 
 
+DEMO_ACTIVITIES = (
+    "(()=>{const O=window.__office; O.ACT.next=1e9;"
+    " const free=Object.values(O.orbs).filter(o=>o.room!=='desk'&&!o.data.waiting);"
+    " if(free.length<4) throw new Error('demo needs 4 idle bots');"
+    " O.startAct(free[0],'tread',0); O.startAct(free[1],'dart',0); O.startAct(free[2],'pong',0); O.startAct(free[3],'pong',1);"
+    " return free.length;})()"
+)
+
+
 def render_page() -> None:
     chrome = shutil.which("google-chrome") or shutil.which("google-chrome-stable")
     if not chrome:
@@ -479,17 +488,20 @@ def render_page() -> None:
             "demo": ("http://127.0.0.1:8765/", ["Research Bot", "Refreshes when you ask", "Active 10 minutes to 3 hours ago", "fewer than 20", "Sample usage 42"]),
             "one": ("http://127.0.0.1:8765/?data=preview-1.json", ["Research Bot", "Usage could not be read"]),
             "many": ("http://127.0.0.1:8765/?data=preview-25.json", ["Listed only", "fewer than 20", "Helper 25"]),
-            "timed": ("http://127.0.0.1:8765/?data=preview-timed.json", ["Re-reads the data file every 5 min"]),
+            "timed": ("http://127.0.0.1:8765/?data=preview-timed.json", ["Re-reads the data file every 1 min"]),
             "nousage": ("http://127.0.0.1:8765/?data=preview-nousage.json", ["Usage could not be read", "No figures are shown"]),
         }
         shot = ROOT / "docs/demo-office.png"
         for name, (url, needles) in cases.items():
             cmd = ["node", str(ROOT / "scripts/render_office.mjs"), url]
             if name == "demo":
-                cmd.append(str(shot))
+                # The README picture shows all four activity spots in use at once.
+                cmd += [str(shot), "--after=" + DEMO_ACTIVITIES, "--wait=12000"]
             dom = subprocess.run(cmd, check=False, capture_output=True, text=True, timeout=40)
             html = dom.stdout or ""
-            if dom.returncode != 0:
+            if dom.returncode == 3:
+                fail(f"render {name} had console errors: {dom.stderr[-500:]}")
+            if dom.returncode != 0 or "--after failed" in (dom.stderr or ""):
                 fail(f"render {name} failed: {dom.stderr[-500:]}")
             for needle in needles:
                 if needle not in html:
@@ -503,10 +515,133 @@ def render_page() -> None:
         server.wait(timeout=10)
 
 
+def test_room_watch() -> None:
+    """The change-triggered watcher publishes only on a room or waiting change, never touches the bot's
+    state file, shows the "Needs you" placeholder only for a fresh moved bot whose message asks something,
+    and stops after two failed publishes."""
+    import datetime as dt
+    import importlib
+    import time as _time
+    rw = importlib.import_module("room_watch")
+    if not rw.asks_user("Done.\n\nWant me to ship it?") or rw.asks_user("Shipped the fix."):
+        fail("room_watch.asks_user wording check drifted")
+    work = Path(tempfile.mkdtemp(prefix="office-watch-"))
+    shutil.copyfile(ROOT / "site/index.html", work / "index.html")
+    now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    iso = lambda minutes: (now - dt.timedelta(minutes=minutes)).isoformat()
+    snap = fleet(1)
+    snap["nowIso"] = iso(5)
+    snap["bots"] = [
+        {"id": "alpha", "name": "Alpha Bot", "lastActivityIso": iso(11), "activityLine": "Sample task A"},
+        {"id": "beta", "name": "Beta Bot", "lastActivityIso": iso(60), "activityLine": "Sample task B"},
+    ]
+    (work / "snapshot.json").write_text(json.dumps(snap))
+    first = subprocess.run([sys.executable, str(ROOT / "scripts/build_office_data.py"), str(work / "snapshot.json"),
+                            "--out", str(work / "office-data.json"), "--html", str(work / "index.html"),
+                            "--state", str(work / "state.json")], capture_output=True, text=True)
+    if first.returncode != 0:
+        fail(f"watch test build failed: {first.stderr}")
+    state_before = (work / "state.json").read_text()
+    # a feeder updates Beta's newest message: 2 minutes ago, and it asks the user something
+    snap["bots"][1].update({"lastActivityIso": iso(2), "lastSentence": "Should I merge the sample branch?"})
+    (work / "snapshot.json").write_text(json.dumps(snap))
+    conf = {"snapshot": "snapshot.json", "state": "state.json", "out": "office-data.json", "html": "index.html",
+            "publish": "touch published.flag", "intervalSeconds": 60, "hours": None}
+    (work / "watch.json").write_text(json.dumps(conf))
+    cfg = rw.load_config(work / "watch.json")
+    if rw.check(cfg, once=True) != "ok" or (work / "published.flag").exists():
+        fail("--once must not publish")
+    if rw.check(cfg, once=False) != "published" or not (work / "published.flag").exists():
+        fail("a room change should publish")
+    data = json.loads((work / "office-data.json").read_text())
+    got = {b["id"]: (b["room"], b["waiting"], b["bubble"]) for b in data["bots"]}
+    if got["alpha"][0] != "screen" or got["beta"][0] != "desk":
+        fail(f"watcher placed bots against the snapshot clock instead of now: {got}")
+    if got["beta"][2] != "Needs you" or got["beta"][1]:
+        fail(f"Needs-you placeholder should show without the halo: {got['beta']}")
+    if got["alpha"][2] == "Needs you":
+        fail("a bot that only aged out of the desk must keep its bubble")
+    if (work / "state.json").read_text() != state_before:
+        fail("the watcher must never write the bot's state file")
+    (work / "published.flag").unlink()
+    _time.sleep(1.1)
+    if rw.check(cfg, once=False) != "ok" or (work / "published.flag").exists():
+        fail("no room change should publish nothing")
+    conf["publish"] = "exit 3"
+    (work / "watch.json").write_text(json.dumps(conf))
+    cfg = rw.load_config(work / "watch.json")
+    st = json.loads((work / "room-watch-state.json").read_text())
+    st["publishedRooms"]["alpha"]["room"] = "lounge"
+    (work / "room-watch-state.json").write_text(json.dumps(st))
+    results = [rw.check(cfg, once=False), rw.check(cfg, once=False)]
+    if results != ["failed", "paused"]:
+        fail(f"two failed publishes should pause the watcher, got {results}")
+    if "STOPPED publishing" not in (work / "room-watch.log").read_text():
+        fail("the failure stop should be logged")
+    conf["publish"] = "YOUR-PUBLISH-COMMAND"
+    (work / "watch.json").write_text(json.dumps(conf))
+    try:
+        rw.load_config(work / "watch.json")
+        fail("the example publish placeholder must be refused")
+    except SystemExit as exc:
+        if "publish" not in str(exc):
+            raise
+    shutil.rmtree(work, ignore_errors=True)
+    print("room watcher: ok")
+
+
+def test_docs_cover_changes() -> None:
+    """Every doc names the activities, the 1-minute page re-read, the room watcher and the Needs-you bubble where it applies."""
+    docs = {name: (ROOT / name).read_text() for name in (
+        "README.md", "SECURITY.md", "docs/office-data.md", "site/HOSTING.md", "bot/persona.md",
+        "bot/skills/build-office/SKILL.md", "bot/skills/refresh-office/SKILL.md", "bot/routines/refresh.txt")}
+    need = {
+        "README.md": ["treadmill", "dart board", "ping-pong", "At most 4", "prefers-reduced-motion", "every minute", "room_watch.py", "--once", "--stop", "--resume", "STOPPED publishing", "Needs you", "never turns on the orange halo", "never fixed text"],
+        "SECURITY.md": ["treadmill", "room_watch.py", "Needs you", "never a token"],
+        "docs/office-data.md": ["| 1 (the open page", "--emit-rooms", "--rooms-only", "--bubble-override", "lastSentence", "Needs you", "deployPaused", "prefers-reduced-motion", "at most 4"],
+        "site/HOSTING.md": ["every minute", "treadmill", "room_watch.py", "--resume", "flock"],
+        "bot/persona.md": ["treadmill", "at most 4", "reduced motion", "every minute", "room_watch.py", "Needs you", "STOPPED publishing", "poll=1"],
+        "bot/skills/build-office/SKILL.md": ["1 minute", "treadmill", "at most 4", "room_watch.py", "--once", "STOPPED publishing"],
+        "bot/skills/refresh-office/SKILL.md": ["default 1", "room_watch.py", "Needs you", "flock", "treadmill", "saved numbers"],
+        "bot/routines/refresh.txt": ["room watcher", "flock", "1-minute"],
+    }
+    for name, needles in need.items():
+        for needle in needles:
+            if needle not in docs[name]:
+                fail(f"{name} does not cover {needle!r}")
+    stale = ["every 5 min", "re-reads every 5", "5 minute page re-read", "poll=5", "Page re-read: 5", "every few minutes", "no activities on the static"]
+    for name, text in docs.items():
+        for phrase in stale:
+            if phrase in text:
+                fail(f"{name} still says {phrase!r}")
+
+
+def test_activities_and_poll() -> None:
+    html = (ROOT / "site/index.html").read_text()
+    for needle in ("MAX_BOTS:4", "GAP_MIN:20, GAP_MAX:60, DUR:60", "if(RM.matches) return;", "function abortAct(",
+                   "b.room==='desk'||b.waiting||b.room!==o.room", "dartBoard", "pongBall", "TREAD_C",
+                   "if(!isFinite(mins)) mins = 1;"):
+        if needle not in html:
+            fail(f"site/index.html is missing {needle!r}")
+    snap = fleet(12)
+    snap["settings"].pop("pagePollMinutes", None)
+    data, _ = build_office(snap)
+    if data["settings"]["pagePollMinutes"] != 1:
+        fail("the default page re-read should be 1 minute")
+    snap = fleet(12)
+    snap["settings"]["thresholds"] = {"workingMinutes": 5, "screenMaxMinutes": 180, "coffeeMaxMinutes": 360}
+    data, _ = build_office(snap)
+    if data["rooms"]["screen"]["rule"] != "Active 5 minutes to 3 hours ago":
+        fail(f"legend should show the saved windows: {data['rooms']['screen']}")
+
+
 def main() -> int:
     test_defaults_and_scale()
     test_thresholds_privacy_and_changes()
     test_files_and_phrases()
+    test_activities_and_poll()
+    test_docs_cover_changes()
+    test_room_watch()
     test_forbidden()
     print("checks passed")
     render_page()

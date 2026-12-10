@@ -1,10 +1,18 @@
 // Headless render of the static office. Prints the visible text and can save a PNG.
-// Usage: node scripts/render_office.mjs URL [screenshot.png]
+// Usage: node scripts/render_office.mjs URL [screenshot.png] [--after=JS] [--wait=MS]
+//   --after=JS  run this in the page once it is ready (for example to start the activities for a screenshot)
+//   --wait=MS   wait this long after --after before reading the page (default 800)
+// Exits 3 when the page throws or logs a console error.
 import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
 
-const url = process.argv[2];
-const shot = process.argv[3] || "";
+const flags = Object.fromEntries(process.argv.slice(2).filter((a) => a.startsWith("--")).map((a) => {
+  const i = a.indexOf("=");
+  return i < 0 ? [a.slice(2), "1"] : [a.slice(2, i), a.slice(i + 1)];
+}));
+const positional = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const url = positional[0];
+const shot = positional[1] || "";
 if (!url) {
   console.error("need a url");
   process.exit(2);
@@ -122,8 +130,12 @@ while (Date.now() - started < 20000) {
   }
   await new Promise((r) => setTimeout(r, 200));
 }
-// One extra beat so the first frame of the floor can draw.
-await new Promise((r) => setTimeout(r, 800));
+if (flags.after) {
+  const ran = await call("Runtime.evaluate", { expression: flags.after, returnByValue: true });
+  if (ran.result?.exceptionDetails) console.error("--after failed: " + JSON.stringify(ran.result.exceptionDetails).slice(0, 300));
+}
+// One extra beat so the first frame of the floor can draw (longer when --wait asks for it).
+await new Promise((r) => setTimeout(r, Number(flags.wait || 800)));
 const textResult = await call("Runtime.evaluate", {
   expression: "(() => { const extra = ['usageText','refreshNote','scaleNote','rooms'].map(id => document.getElementById(id)?.textContent || '').join('\\n'); return (document.body ? document.body.innerText : '') + '\\n' + extra; })()",
   returnByValue: true,
@@ -138,8 +150,10 @@ const notes = pageEvents
   .slice(0, 8)
   .map((msg) => JSON.stringify(msg.params).slice(0, 500));
 if (notes.length) console.error(notes.join("\n"));
+const broken = pageEvents.some((msg) => msg.method === "Runtime.exceptionThrown"
+  || (msg.method === "Runtime.consoleAPICalled" && msg.params?.type === "error"));
 process.stdout.write(text);
 browser.close();
 pageWs.close();
 chrome.kill();
-process.exit(ready ? 0 : 1);
+process.exit(!ready ? 1 : broken ? 3 : 0);

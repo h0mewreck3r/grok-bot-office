@@ -19,11 +19,11 @@ If the message is a settings change ("set the lounge to 8 hours", "full detail",
 
 Room times: convert what they said into `workingMinutes`, `screenMaxMinutes`, and `coffeeMaxMinutes`. Keep any window they did not mention. Save only when `workingMinutes < screenMaxMinutes < coffeeMaxMinutes`, all whole minutes. If not, explain the overlap or the gap and do not save.
 
-Page re-read: `pagePollMinutes` from 1 to 120, and only for a static office. Hide that setting when the office is a Library page. The static page reloads the file on that interval in every mode. It does not change how often you run. The big sign counts down to the next bot run, or says "Refreshes when you ask" in on-demand mode. The file re-read is the small line. `openRequestWorkingMinutes` (default 30) is how long an unanswered user message counts as working, with no orange halo, before it becomes waiting on the user.
+Page re-read: `pagePollMinutes` from 1 to 120 (default 1, every 60 seconds), and only for a static office. Hide that setting when the office is a Library page. The static page reloads the file on that interval in every mode. It does not change how often you run. The big sign counts down to the next bot run, or says "Refreshes when you ask" in on-demand mode. The file re-read is the small line. `openRequestWorkingMinutes` (default 30) is how long an unanswered user message counts as working, with no orange halo, before it becomes waiting on the user.
 
 Waking hours must start before they end on the same day. No overnight window. The time zone stays the account zone unless they name a different one.
 
-Confirm the new legend lines, the refresh mode, and the privacy mode in one short reply. Mention the page re-read interval only for a static office. Then rebuild.
+Confirm the new legend lines, the refresh mode, and the privacy mode in one short reply. The legend on the page always shows the saved numbers, so rebuild after any room-time change; do not edit legend text by hand. Mention the page re-read interval only for a static office. Then rebuild.
 
 ## Read
 
@@ -66,6 +66,14 @@ Read the first line.
 The fingerprint is each bot's id, room, waiting flag, and last activity time. Usage fingerprint is the weekly percent and the reset time. The state also stores the roster and the roster line. A clock-driven room change is `CHANGED: yes` and still quiet. Clearing the Added or Removed line is also `CHANGED: yes` and still quiet.
 
 If you cannot run the script, compare those fields yourself and edit only the data block between the markers.
+
+## Room watcher, when it is running
+
+The optional `scripts/room_watch.py` publishes clock-driven room moves between your refreshes. It never writes your `--state` file, so your next refresh still sees those moves as `CHANGED: yes`. Keep your snapshot and state at the paths its config names (`work/snapshot.json`, `work/office-state.json`). Deploy under its lock: `flock work/office-publish.lock <deploy command>`. If you read each bot's newest message, you may set `lastSentence` (its last sentence) or `asksUser` on that bot in the snapshot; only the watcher's "Needs you" check reads them and they are never published. "Needs you" shows only for a bot that moved because of a newer message that asks the user something; it never sets waiting or the orange halo. If `work/room-watch.log` says `STOPPED publishing`, report it in one line; that is a failure, not a quiet run. Do not start, stop or restart it from a routine unless the user asked.
+
+## Activities
+
+The treadmill, dart board and ping-pong table run in the page. Nothing to refresh, store or compare. They never change a bot's room, and a bot leaves at once when your new data puts it at a desk, marks it waiting, or changes its room.
 
 ## Publish
 

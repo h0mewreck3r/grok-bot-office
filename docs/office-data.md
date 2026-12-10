@@ -21,7 +21,7 @@ The bot keeps this as one short memory fact, under 500 characters, and replaces 
 | `thresholds.workingMinutes` | whole minutes, at least 1 | 10 |
 | `thresholds.screenMaxMinutes` | whole minutes | 180 (3 hours) |
 | `thresholds.coffeeMaxMinutes` | whole minutes | 360 (6 hours) |
-| `pagePollMinutes` | whole number 1–120 | 5 |
+| `pagePollMinutes` | whole number 1–120 | 1 (the open page re-reads the file every 60 seconds) |
 | `openRequestWorkingMinutes` | whole minutes 1–1440 | 30 |
 | `homeHref` | site path or http(s) URL, optional | none |
 | `homeLabel` | short back-link label, optional | none |
@@ -47,7 +47,7 @@ That rule is what keeps the rooms from overlapping or leaving a gap.
 
 The ends are inclusive. With the defaults, 10 minutes is still a desk, 180 minutes is still the screen room, and 360 minutes is still the coffee bar. One minute later, the bot is in the next room.
 
-The page legend prints the active numbers, not a fixed sentence. Defaults read:
+The page legend prints the active numbers from `rooms` (built from the saved thresholds), not a fixed sentence. With no `rooms` block the page builds the same lines from `settings.thresholds`. Change `workingMinutes` to 5 and the screen room line reads `Active 5 minutes to 3 hours ago`. Defaults read:
 
 - Desks: Working in the last 10 minutes, an open request in the last 30 minutes, or waiting on you
 - Screen room: Active 10 minutes to 3 hours ago
@@ -62,7 +62,7 @@ The big type on the wall sign is the **bot** refresh:
 
 - `refreshMode: "ondemand"`: the sign says **When you ask** / **Refreshes when you ask**. It does not count down. The file re-read is a small line under that.
 - `timed` or `scheduled`: the big type counts down to `page.nextDataRefreshIso`, the next bot run. While that run is due and the file is still older than the slot, a green **Checking now** line shows. Outside `wakingHours`, the big type is the next start clock time in `timezone` (for example `7:00 AM`) instead of a long countdown.
-- The small line under the sign is the file re-read (`Re-reads the data file every 5 min`).
+- The small line under the sign is the file re-read (`Re-reads the data file every 1 min` with the default).
 - The static refresh sign, once pinned, can change that file interval for **this browser** (1–120). That override is stored in `localStorage` under `bot-office-page-poll-minutes`. Tell the bot if you want the saved settings block changed too.
 - A Library page cannot write the setting back and cannot re-read a file. Hide the page re-read control and the file-re-read line when `hosting` is `canvas`. Change rooms, privacy, and refresh by telling the bot.
 - `?poll=` is a test override in **seconds**. `?data=some-file.json` loads another JSON file in the same folder. The file name may only contain letters, digits, dots, underscores, and hyphens.
@@ -92,7 +92,9 @@ The open page re-reading a file does not spend bot tokens.
       "waitingAsked": "",
       "activityLine": "",
       "avatar": null,
-      "basis": "verified"
+      "basis": "verified",
+      "lastSentence": "",
+      "asksUser": false
     }
   ]
 }
@@ -107,6 +109,8 @@ The open page re-reading a file does not spend bot tokens.
 `activityLine` and `waitingOn` are kept only when privacy is `full`, and only after a scrub that drops emails, dollar amounts, and token-shaped strings. Private mode stores none of that text.
 
 `waitingAsked` is the note for the waiting row. In full detail it is kept after the same scrub. In private mode it is kept only when the whole value is a timestamp (`2026-12-07T17:56:00+00:00`, `Mon Dec 7, 5:56 PM UTC`, or `5:56 PM`). Any other text is dropped. The row then shows the last activity time, or `Waiting on you` when there is no time.
+
+`lastSentence` and `asksUser` are optional and only read by the room watcher's "Needs you" check (see below). `lastSentence` is the last sentence of the bot's newest message; `asksUser: true` says outright that it asks the user something. Neither is ever copied into `office-data.json`, the inline copy, or the Library page.
 
 `avatar` may be `avatars/<file>`, an `https://` URL, a small `data:image/` URL, or null.
 
@@ -212,6 +216,43 @@ The state file the script writes (not served to the page) is:
 - Same fingerprint and same usage: `CHANGED: no`. Outputs are not rewritten.
 - Same fingerprint, different usage: `CHANGED: usage-only`. Outputs are rewritten. Post nothing.
 - Anything else: `CHANGED: yes`. Outputs are rewritten. Post nothing unless the user asked.
+
+## Room-watcher flags
+
+`build_office_data.py` has four flags used only by the optional `scripts/room_watch.py`. The bot's own refresh does not use them.
+
+| Flag | What it does |
+| --- | --- |
+| `--now now` or `--now <ISO>` | Places bots against this clock instead of the snapshot's `nowIso`, so rooms follow the time that has passed since the last refresh. |
+| `--emit-rooms` | Prints one JSON line, `{"bots": {id: {name, room, waiting, lastMs}}}`, and writes nothing. |
+| `--rooms-only` | Writes `--out`, `--html` and `--canvas` even when nothing changed, and never writes `--state`, so the bot's next refresh still sees every move as `CHANGED: yes`. |
+| `--bubble-override FILE` | Only together with `--rooms-only`. `FILE` is `{"bubbles": {id: text}}`; those bots' bubbles use that text (scrubbed, at most 40 characters) for this write only. The watcher uses it for the "Needs you" placeholder. The next normal build restores the usual bubble. |
+
+## Room watcher
+
+`scripts/room_watch.py --config <file>` republishes the static office only when a bot's room or waiting flag changes. Config keys (paths are relative to the config file; see `scripts/room-watch.example.json`):
+
+| Key | Meaning |
+| --- | --- |
+| `snapshot` | The fleet snapshot the bot's last refresh wrote. Required. |
+| `state` | The bot's build state file (`--state`). Read-only here; used for the "Needs you" check. |
+| `out`, `html` | `site/office-data.json` and `site/index.html`. `out` is required. |
+| `publish` | Your own publish command, run by the shell from the config's folder. Required. The example placeholder is refused. Tokens come from environment variables, never this file. |
+| `check` | Optional command run after a publish; it must exit 0. |
+| `intervalSeconds` | Default 60, minimum 30. |
+| `hours` | `{"start": "HH:MM", "end": "HH:MM"}` in `timezone` (or the snapshot's zone), or null for all day. |
+| `needsYou` | Default true. The "Needs you" placeholder bubble. |
+| `watchState`, `lock`, `log` | Its own state file, the publish lock (`flock`), and its log. |
+
+Baseline: the rooms it last published; before its first publish, or after the bot republished `office-data.json` itself, the rooms in that file.
+
+"Needs you": on a publish that a room or waiting change already triggered, a bot gets the bubble "Needs you" when it moved rooms, its `lastMs` is newer than the `lastMs` in the bot's state file (a newer message than the one its bubble was written for), that message is inside `workingMinutes`, it is not already waiting, and `asksUser` is true or `lastSentence` ends in a question mark or carries an ask phrase ("want me to", "should I", "do you want", "would you like", "let me know", "can you", "could you", "your call" and similar; quoted phrases are ignored). It does not set `waiting` and does not turn on the orange halo.
+
+Failure stop: after two failed publishes or checks in a row it sets `deployPaused`, logs `STOPPED publishing` and exits. `--resume` clears it. `--once` is a dry run that changes nothing. `--stop` stops a running loop.
+
+## Activities (page only)
+
+The static page's treadmill, dart board and ping-pong table are not in this data. The page picks idle bots itself: `room` not `desk`, `waiting` false, seated, not selected. Every 20–60 s, for about 60 s; 1 on the treadmill, 1 at darts, 2 at the table, at most 4 at once. A new file that moves a bot to a desk, sets `waiting`, or changes its `room` ends its activity at once. Nothing runs under `prefers-reduced-motion`.
 
 ## Scale
 

@@ -27,7 +27,7 @@
       "screenMaxMinutes": 180,
       "coffeeMaxMinutes": 360
     },
-    "pagePollMinutes": 5
+    "pagePollMinutes": 1
   },
   "bots": [
     {

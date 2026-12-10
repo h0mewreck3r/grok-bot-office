@@ -111,7 +111,7 @@ const OFFICE = (
       "screenMaxMinutes": 180,
       "coffeeMaxMinutes": 360
     },
-    "pagePollMinutes": 5,
+    "pagePollMinutes": 1,
     "openRequestWorkingMinutes": 30,
     "homeHref": null,
     "homeLabel": null
@@ -511,7 +511,7 @@ const OFFICE = (
     "line": null
   },
   "page": {
-    "pollMinutes": 5,
+    "pollMinutes": 1,
     "refreshMode": "ondemand",
     "countdown": false,
     "nextDataRefreshIso": null,
@@ -733,7 +733,7 @@ export default function App() {
       <Section heading="Floor" actions={<Button label="Replay moves" icon="refresh" onClick={() => { setPlaced(false); setTimeout(() => setPlaced(true), 300); }} />}>
         <Floor placed={placed} />
         <div style={{ marginTop: 8, fontSize: theme.font.caption.fontSize, color: theme.text.tertiary }}>
-          This page is the fallback when hosting was skipped. It is an isometric drawing of the same rooms. The back wall shows usage and the activity chart. Orange means waiting on you. Speech bubbles use the privacy mode. A Library page cannot run the WebGL office. The 3D office on a free static host is the default.
+          This page is the fallback when hosting was skipped. It is an isometric drawing of the same rooms. The back wall shows usage and the activity chart. Orange means waiting on you. Speech bubbles use the privacy mode. A Library page cannot run the WebGL office, so the treadmill, dart board and ping-pong activities and the 1-minute file re-read are only on the 3D office. The 3D office on a free static host is the default.
         </div>
       </Section>
       <Section heading="Refresh">

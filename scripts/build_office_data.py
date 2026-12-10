@@ -4,6 +4,14 @@
   python3 scripts/build_office_data.py sample/fleet-12.json --out site/office-data.json --html site/index.html --canvas page/BotOffice.canvas.tsx
   python3 scripts/build_office_data.py snapshot.json --state /tmp/office-state.json
 
+Room-watcher flags (used by scripts/room_watch.py, never by the bot's own refresh):
+  --now now|ISO        place bots against this clock instead of the snapshot's nowIso
+  --emit-rooms         print one JSON line {"bots": {id: {name, room, waiting, lastMs}}} and write nothing
+  --rooms-only         write --out/--html/--canvas even when nothing changed, but never --state,
+                       so the bot's next refresh still sees every change as CHANGED
+  --bubble-override F  only with --rooms-only: JSON {"bubbles": {id: text}} replaces those bubbles
+                       for this write only (the "Needs you" placeholder)
+
 Prints CHANGED: no | CHANGED: usage-only | CHANGED: yes
 Exit 0 on a valid snapshot. Exit 2 when the snapshot or settings are invalid.
 A normal refresh that prints CHANGED: no does not rewrite the outputs.
@@ -140,7 +148,7 @@ def validate_settings(raw) -> dict:
     except Exception as exc:
         raise SnapshotError(f"Unknown time zone: {timezone}") from exc
     every = _req_int(raw.get("timedEveryHours", 4), "timedEveryHours", 1, 24)
-    poll = _req_int(raw.get("pagePollMinutes", 5), "pagePollMinutes", 1, 120)
+    poll = _req_int(raw.get("pagePollMinutes", 1), "pagePollMinutes", 1, 120)
     open_request = _req_int(raw.get("openRequestWorkingMinutes", 30), "openRequestWorkingMinutes", 1, 24 * 60)
     waking = raw.get("wakingHours", None)
     if waking is not None:
@@ -474,12 +482,17 @@ def next_bot_refresh(now: dt.datetime, settings: dict) -> dt.datetime | None:
     return None
 
 
-def build_office(snapshot: dict, previous: dict | None = None) -> tuple[dict, str]:
+def build_office(
+    snapshot: dict,
+    previous: dict | None = None,
+    now_override: dt.datetime | None = None,
+    bubble_override: dict | None = None,
+) -> tuple[dict, str]:
     if not isinstance(snapshot, dict):
         raise SnapshotError("Snapshot must be a JSON object")
     if not snapshot.get("nowIso"):
         raise SnapshotError("nowIso is required")
-    now = _parse_time(str(snapshot["nowIso"]))
+    now = now_override or _parse_time(str(snapshot["nowIso"]))
     settings = validate_settings(snapshot.get("settings") or {})
     zone = ZoneInfo(settings["timezone"])
     thresholds = settings["thresholds"]
@@ -567,6 +580,10 @@ def build_office(snapshot: dict, previous: dict | None = None) -> tuple[dict, st
                 bubble = _generic_bubble(room, waiting)
         else:
             bubble = _generic_bubble(room, waiting)
+        if bubble_override and bubble_override.get(bid):
+            override = _clean_text(str(bubble_override[bid]), 40)
+            if override:
+                bubble = override
         basis = raw.get("basis") if raw.get("basis") in ("verified", "inferred", "unknown") else None
         if basis is None:
             basis = "verified" if last_at else "unknown"
@@ -726,19 +743,42 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--canvas", type=Path)
     parser.add_argument("--state", type=Path)
     parser.add_argument("--force", action="store_true")
+    parser.add_argument("--now", help="now or an ISO time with an offset; overrides the snapshot's nowIso")
+    parser.add_argument("--emit-rooms", action="store_true", help="print rooms as one JSON line and write nothing")
+    parser.add_argument("--rooms-only", action="store_true", help="write the outputs but never the --state file")
+    parser.add_argument("--bubble-override", type=Path, help="with --rooms-only: JSON {\"bubbles\": {id: text}}")
     args = parser.parse_args(argv)
+    if args.bubble_override and not args.rooms_only:
+        print("ERROR: --bubble-override only works with --rooms-only", file=sys.stderr)
+        return 2
     try:
         snapshot = json.loads(args.snapshot.read_text())
         previous = None
         if args.state and args.state.exists():
             previous = json.loads(args.state.read_text())
-        data, status = build_office(snapshot, previous)
+        now_override = None
+        if args.now:
+            now_override = dt.datetime.now(dt.timezone.utc) if args.now == "now" else _parse_time(args.now)
+        overrides = None
+        if args.bubble_override:
+            raw_override = json.loads(args.bubble_override.read_text())
+            overrides = {str(k): str(v) for k, v in ((raw_override or {}).get("bubbles") or {}).items()}
+        data, status = build_office(snapshot, previous, now_override, overrides)
     except SnapshotError as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
         return 2
     except json.JSONDecodeError as exc:
         print(f"ERROR: snapshot is not JSON ({exc})", file=sys.stderr)
         return 2
+    if args.emit_rooms:
+        rooms = {
+            bot["id"]: {"name": bot["name"], "room": bot["room"], "waiting": bot["waiting"], "lastMs": bot["lastMs"]}
+            for bot in data["bots"]
+        }
+        print(json.dumps({"bots": rooms}, separators=(",", ":")))
+        return 0
+    if args.rooms_only:
+        status = "yes"
     print(f"CHANGED: {status if status != 'yes' else 'yes'}")
     if status == "no":
         print("stop early, post nothing")
@@ -764,7 +804,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.canvas:
         write_canvas(args.canvas, data)
         print(f"updated {args.canvas}")
-    if args.state:
+    if args.state and args.rooms_only:
+        print("rooms-only: state file not touched")
+    elif args.state:
         args.state.parent.mkdir(parents=True, exist_ok=True)
         args.state.write_text(json.dumps(data["_state"], indent=2) + "\n")
         print(f"wrote {args.state}")

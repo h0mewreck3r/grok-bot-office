@@ -1,0 +1,16 @@
+{
+  "_comment": "Copy to work/office-watch.json (a work/ folder beside site/). Paths are relative to this file. Never put a token here.",
+  "snapshot": "snapshot.json",
+  "state": "office-state.json",
+  "out": "../site/office-data.json",
+  "html": "../site/index.html",
+  "publish": "YOUR-PUBLISH-COMMAND, for example: npx --yes wrangler pages deploy ../site --project-name YOUR_PROJECT_NAME --branch main",
+  "check": "",
+  "intervalSeconds": 60,
+  "hours": {"start": "08:00", "end": "18:00"},
+  "timezone": null,
+  "needsYou": true,
+  "watchState": "room-watch-state.json",
+  "lock": "office-publish.lock",
+  "log": "room-watch.log"
+}

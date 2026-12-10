@@ -3,3 +3,4 @@ __pycache__/
 .secrets.baseline
 site/preview-*.json
 .leakscan-terms.txt
+work/

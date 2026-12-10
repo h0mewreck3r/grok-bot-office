@@ -159,7 +159,7 @@ body.nogl{overflow:auto}body.nogl html{overflow:auto}
 <div id="legend" class="panel">
   <h2>Rooms</h2>
   <div id="rooms"></div>
-  <div class="note"><b>Orange</b> halo, dot and bubble: waiting on you (those bots stay at the desks).<br>Bubbles pop up on a change or status, then fade.<br><span id="rosterNote" hidden></span><br><span id="refreshed"></span> <span id="refreshNote"></span><br><span id="settingsNote"></span><br>This floor is built for fewer than 20 bots. <span id="scaleNote"></span></div>
+  <div class="note"><b>Orange</b> halo, dot and bubble: waiting on you (those bots stay at the desks).<br>Bubbles pop up on a change or status, then fade.<br>Bots away from the desks sometimes stop by the treadmill, dart board or ping-pong table for about a minute (off with reduced motion).<br><span id="rosterNote" hidden></span><br><span id="refreshed"></span> <span id="refreshNote"></span><br><span id="settingsNote"></span><br>This floor is built for fewer than 20 bots. <span id="scaleNote"></span></div>
 </div>
 
 <div id="side" class="panel">
@@ -176,7 +176,7 @@ body.nogl{overflow:auto}body.nogl html{overflow:auto}
 <div id="usageText" class="sr-only"></div><div id="nogl" class="panel">The 3D view needs WebGL, which this browser doesn't have. The lists below show where each bot is.</div>
 
 <script type="module">
-const INLINE = /*OFFICE-DATA-START*/{"schemaVersion":1,"refreshedAt":"Mon Dec 7, 2026, 6:00 PM UTC","refreshedIso":"2026-12-07T18:00:00+00:00","settings":{"hosting":"static","refreshMode":"ondemand","timedEveryHours":4,"wakingHours":{"start":"07:00","end":"22:00"},"scheduleTimes":["08:30","13:00","18:30"],"scheduleDays":["mon","tue","wed","thu","fri"],"privacy":"private","timezone":"UTC","thresholds":{"workingMinutes":10,"screenMaxMinutes":180,"coffeeMaxMinutes":360},"pagePollMinutes":5,"openRequestWorkingMinutes":30,"homeHref":null,"homeLabel":null},"scale":{"floorLimit":20,"designedFor":"fewer than 20 bots","onFloor":12,"listedOnly":0,"slotCap":{"desk":14,"screen":10,"coffee":9,"lounge":7},"note":null},"rooms":{"desk":{"name":"Desks","color":"#38bdf8","rule":"Working in the last 10 minutes, an open request in the last 30 minutes, or waiting on you"},"screen":{"name":"Screen room","color":"#22d3ee","rule":"Active 10 minutes to 3 hours ago"},"coffee":{"name":"Coffee bar","color":"#fbbf24","rule":"Active 3 hours to 6 hours ago"},"lounge":{"name":"Lounge","color":"#a78bfa","rule":"No activity for over 6 hours"}},"bots":[{"id":"archive","name":"Archive Bot","role":"Files old threads","initials":"AB","room":"lounge","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 4:40 AM UTC","bubble":"Quiet","last":"Mon Dec 7, 2026, 4:40 AM UTC","lastIso":"2026-12-07T04:40:00+00:00","lastMs":1796618400000,"basis":"verified","avatar":"avatars/a10.png","home":0,"color":"#22d3ee"},{"id":"calendar","name":"Calendar Bot","role":"Watches the schedule","initials":"CB","room":"screen","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 5:20 PM UTC","bubble":"Recently active","last":"Mon Dec 7, 2026, 5:20 PM UTC","lastIso":"2026-12-07T17:20:00+00:00","lastMs":1796664000000,"basis":"verified","avatar":"avatars/a04.png","home":1,"color":"#f472b6"},{"id":"clip","name":"Clip Bot","role":"Saves clippings","initials":"CB","room":"screen","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 4:00 PM UTC","bubble":"Recently active","last":"Mon Dec 7, 2026, 4:00 PM UTC","lastIso":"2026-12-07T16:00:00+00:00","lastMs":1796659200000,"basis":"verified","avatar":"avatars/a06.png","home":2,"color":"#facc15"},{"id":"digest","name":"Digest Bot","role":"Sends a daily digest","initials":"DB","room":"coffee","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 2:40 PM UTC","bubble":"Taking a break","last":"Mon Dec 7, 2026, 2:40 PM UTC","lastIso":"2026-12-07T14:40:00+00:00","lastMs":1796654400000,"basis":"verified","avatar":"avatars/a07.png","home":3,"color":"#4ade80"},{"id":"draft","name":"Draft Bot","role":"Writes first drafts","initials":"DB","room":"desk","onFloor":true,"waiting":false,"active":true,"why":"Routine run at 5:54 PM","bubble":"Working","last":"Mon Dec 7, 2026, 5:54 PM UTC","lastIso":"2026-12-07T17:54:00+00:00","lastMs":1796666040000,"basis":"verified","avatar":"avatars/a03.png","home":4,"color":"#a78bfa"},{"id":"inbox","name":"Inbox Bot","role":"Sorts incoming notes","initials":"IB","room":"desk","onFloor":true,"waiting":true,"active":true,"why":"Waiting on you. Chat message at 5:56 PM","bubble":"Waiting on you","last":"Mon Dec 7, 2026, 5:56 PM UTC","lastIso":"2026-12-07T17:56:00+00:00","lastMs":1796666160000,"basis":"verified","avatar":"avatars/a02.png","home":5,"color":"#60a5fa"},{"id":"library","name":"Library Bot","role":"Tracks reading","initials":"LB","room":"coffee","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 1:00 PM UTC","bubble":"Taking a break","last":"Mon Dec 7, 2026, 1:00 PM UTC","lastIso":"2026-12-07T13:00:00+00:00","lastMs":1796648400000,"basis":"verified","avatar":"avatars/a09.png","home":6,"color":"#2dd4bf"},{"id":"notes","name":"Notes Bot","role":"Keeps meeting notes","initials":"NB","room":"screen","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 4:30 PM UTC","bubble":"Recently active","last":"Mon Dec 7, 2026, 4:30 PM UTC","lastIso":"2026-12-07T16:30:00+00:00","lastMs":1796661000000,"basis":"verified","avatar":"avatars/a05.png","home":7,"color":"#a3e635"},{"id":"ping","name":"Ping Bot","role":"Checks links","initials":"PB","room":"lounge","onFloor":true,"waiting":false,"active":false,"why":"Last activity Sat Dec 5, 2026, 4:00 PM UTC","bubble":"Quiet","last":"Sat Dec 5, 2026, 4:00 PM UTC","lastIso":"2026-12-05T16:00:00+00:00","lastMs":1796486400000,"basis":"verified","avatar":"avatars/a12.png","home":8,"color":"#e879f9"},{"id":"research","name":"Research Bot","role":"Finds sources","initials":"RB","room":"desk","onFloor":true,"waiting":false,"active":true,"why":"Chat message at 5:58 PM","bubble":"Working","last":"Mon Dec 7, 2026, 5:58 PM UTC","lastIso":"2026-12-07T17:58:00+00:00","lastMs":1796666280000,"basis":"verified","avatar":"avatars/a01.png","home":9,"color":"#38bdf8"},{"id":"standup","name":"Standup Bot","role":"Collects status lines","initials":"SB","room":"lounge","onFloor":true,"waiting":false,"active":false,"why":"Last activity Sun Dec 6, 2026, 8:40 AM UTC","bubble":"Quiet","last":"Sun Dec 6, 2026, 8:40 AM UTC","lastIso":"2026-12-06T08:40:00+00:00","lastMs":1796546400000,"basis":"verified","avatar":"avatars/a11.png","home":10,"color":"#fda4af"},{"id":"travel","name":"Travel Bot","role":"Compares trip options","initials":"TB","room":"coffee","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 2:00 PM UTC","bubble":"Taking a break","last":"Mon Dec 7, 2026, 2:00 PM UTC","lastIso":"2026-12-07T14:00:00+00:00","lastMs":1796652000000,"basis":"verified","avatar":"avatars/a08.png","home":11,"color":"#c4b5fd"}],"waiting":[{"bot":"Inbox Bot","item":"Waiting on you","asked":"Mon Dec 7, 5:56 PM UTC","basis":"verified"}],"activity":[{"t":"5:58 PM","bot":"Research Bot","color":"#38bdf8","text":"Working"},{"t":"5:56 PM","bot":"Inbox Bot","color":"#60a5fa","text":"Waiting on you"},{"t":"5:54 PM","bot":"Draft Bot","color":"#a78bfa","text":"Working"},{"t":"5:20 PM","bot":"Calendar Bot","color":"#f472b6","text":"Recently active"},{"t":"4:30 PM","bot":"Notes Bot","color":"#a3e635","text":"Recently active"},{"t":"4:00 PM","bot":"Clip Bot","color":"#facc15","text":"Recently active"},{"t":"2:40 PM","bot":"Digest Bot","color":"#4ade80","text":"Taking a break"},{"t":"2:00 PM","bot":"Travel Bot","color":"#c4b5fd","text":"Taking a break"}],"chart":{"title":"Chat messages per hour","labels":["7 AM","8 AM","9 AM","10 AM","11 AM","12 PM","1 PM","2 PM","3 PM","4 PM","5 PM","6 PM"],"values":[0,1,0,2,1,3,2,4,1,0,2,3],"sample":true},"usage":{"available":true,"sample":true,"weeklyUsedPct":42.0,"sharedNote":"Weekly limit is shared with other apps on the plan","basis":"sample","grokBotPct":18.0,"resetIso":"2026-12-14T18:00:00+00:00","resets":"Mon Dec 14, 2026, 6:00 PM UTC","byBot":[["Research Bot",8.0],["Draft Bot",4.0],["Inbox Bot",3.0],["Calendar Bot",2.0],["Notes Bot",1.0]],"checkedAt":"2026-12-07T18:00:00+00:00","checkedLabel":"Mon Dec 7, 2026, 6:00 PM UTC"},"rosterChange":{"added":[],"removed":[],"line":null},"page":{"pollMinutes":5,"refreshMode":"ondemand","countdown":false,"nextDataRefreshIso":null,"wallHint":"Refreshes when you ask"}}/*OFFICE-DATA-END*/;
+const INLINE = /*OFFICE-DATA-START*/{"schemaVersion":1,"refreshedAt":"Mon Dec 7, 2026, 6:00 PM UTC","refreshedIso":"2026-12-07T18:00:00+00:00","settings":{"hosting":"static","refreshMode":"ondemand","timedEveryHours":4,"wakingHours":{"start":"07:00","end":"22:00"},"scheduleTimes":["08:30","13:00","18:30"],"scheduleDays":["mon","tue","wed","thu","fri"],"privacy":"private","timezone":"UTC","thresholds":{"workingMinutes":10,"screenMaxMinutes":180,"coffeeMaxMinutes":360},"pagePollMinutes":1,"openRequestWorkingMinutes":30,"homeHref":null,"homeLabel":null},"scale":{"floorLimit":20,"designedFor":"fewer than 20 bots","onFloor":12,"listedOnly":0,"slotCap":{"desk":14,"screen":10,"coffee":9,"lounge":7},"note":null},"rooms":{"desk":{"name":"Desks","color":"#38bdf8","rule":"Working in the last 10 minutes, an open request in the last 30 minutes, or waiting on you"},"screen":{"name":"Screen room","color":"#22d3ee","rule":"Active 10 minutes to 3 hours ago"},"coffee":{"name":"Coffee bar","color":"#fbbf24","rule":"Active 3 hours to 6 hours ago"},"lounge":{"name":"Lounge","color":"#a78bfa","rule":"No activity for over 6 hours"}},"bots":[{"id":"archive","name":"Archive Bot","role":"Files old threads","initials":"AB","room":"lounge","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 4:40 AM UTC","bubble":"Quiet","last":"Mon Dec 7, 2026, 4:40 AM UTC","lastIso":"2026-12-07T04:40:00+00:00","lastMs":1796618400000,"basis":"verified","avatar":"avatars/a10.png","home":0,"color":"#22d3ee"},{"id":"calendar","name":"Calendar Bot","role":"Watches the schedule","initials":"CB","room":"screen","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 5:20 PM UTC","bubble":"Recently active","last":"Mon Dec 7, 2026, 5:20 PM UTC","lastIso":"2026-12-07T17:20:00+00:00","lastMs":1796664000000,"basis":"verified","avatar":"avatars/a04.png","home":1,"color":"#f472b6"},{"id":"clip","name":"Clip Bot","role":"Saves clippings","initials":"CB","room":"screen","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 4:00 PM UTC","bubble":"Recently active","last":"Mon Dec 7, 2026, 4:00 PM UTC","lastIso":"2026-12-07T16:00:00+00:00","lastMs":1796659200000,"basis":"verified","avatar":"avatars/a06.png","home":2,"color":"#facc15"},{"id":"digest","name":"Digest Bot","role":"Sends a daily digest","initials":"DB","room":"coffee","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 2:40 PM UTC","bubble":"Taking a break","last":"Mon Dec 7, 2026, 2:40 PM UTC","lastIso":"2026-12-07T14:40:00+00:00","lastMs":1796654400000,"basis":"verified","avatar":"avatars/a07.png","home":3,"color":"#4ade80"},{"id":"draft","name":"Draft Bot","role":"Writes first drafts","initials":"DB","room":"desk","onFloor":true,"waiting":false,"active":true,"why":"Routine run at 5:54 PM","bubble":"Working","last":"Mon Dec 7, 2026, 5:54 PM UTC","lastIso":"2026-12-07T17:54:00+00:00","lastMs":1796666040000,"basis":"verified","avatar":"avatars/a03.png","home":4,"color":"#a78bfa"},{"id":"inbox","name":"Inbox Bot","role":"Sorts incoming notes","initials":"IB","room":"desk","onFloor":true,"waiting":true,"active":true,"why":"Waiting on you. Chat message at 5:56 PM","bubble":"Waiting on you","last":"Mon Dec 7, 2026, 5:56 PM UTC","lastIso":"2026-12-07T17:56:00+00:00","lastMs":1796666160000,"basis":"verified","avatar":"avatars/a02.png","home":5,"color":"#60a5fa"},{"id":"library","name":"Library Bot","role":"Tracks reading","initials":"LB","room":"coffee","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 1:00 PM UTC","bubble":"Taking a break","last":"Mon Dec 7, 2026, 1:00 PM UTC","lastIso":"2026-12-07T13:00:00+00:00","lastMs":1796648400000,"basis":"verified","avatar":"avatars/a09.png","home":6,"color":"#2dd4bf"},{"id":"notes","name":"Notes Bot","role":"Keeps meeting notes","initials":"NB","room":"screen","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 4:30 PM UTC","bubble":"Recently active","last":"Mon Dec 7, 2026, 4:30 PM UTC","lastIso":"2026-12-07T16:30:00+00:00","lastMs":1796661000000,"basis":"verified","avatar":"avatars/a05.png","home":7,"color":"#a3e635"},{"id":"ping","name":"Ping Bot","role":"Checks links","initials":"PB","room":"lounge","onFloor":true,"waiting":false,"active":false,"why":"Last activity Sat Dec 5, 2026, 4:00 PM UTC","bubble":"Quiet","last":"Sat Dec 5, 2026, 4:00 PM UTC","lastIso":"2026-12-05T16:00:00+00:00","lastMs":1796486400000,"basis":"verified","avatar":"avatars/a12.png","home":8,"color":"#e879f9"},{"id":"research","name":"Research Bot","role":"Finds sources","initials":"RB","room":"desk","onFloor":true,"waiting":false,"active":true,"why":"Chat message at 5:58 PM","bubble":"Working","last":"Mon Dec 7, 2026, 5:58 PM UTC","lastIso":"2026-12-07T17:58:00+00:00","lastMs":1796666280000,"basis":"verified","avatar":"avatars/a01.png","home":9,"color":"#38bdf8"},{"id":"standup","name":"Standup Bot","role":"Collects status lines","initials":"SB","room":"lounge","onFloor":true,"waiting":false,"active":false,"why":"Last activity Sun Dec 6, 2026, 8:40 AM UTC","bubble":"Quiet","last":"Sun Dec 6, 2026, 8:40 AM UTC","lastIso":"2026-12-06T08:40:00+00:00","lastMs":1796546400000,"basis":"verified","avatar":"avatars/a11.png","home":10,"color":"#fda4af"},{"id":"travel","name":"Travel Bot","role":"Compares trip options","initials":"TB","room":"coffee","onFloor":true,"waiting":false,"active":false,"why":"Last activity Mon Dec 7, 2026, 2:00 PM UTC","bubble":"Taking a break","last":"Mon Dec 7, 2026, 2:00 PM UTC","lastIso":"2026-12-07T14:00:00+00:00","lastMs":1796652000000,"basis":"verified","avatar":"avatars/a08.png","home":11,"color":"#c4b5fd"}],"waiting":[{"bot":"Inbox Bot","item":"Waiting on you","asked":"Mon Dec 7, 5:56 PM UTC","basis":"verified"}],"activity":[{"t":"5:58 PM","bot":"Research Bot","color":"#38bdf8","text":"Working"},{"t":"5:56 PM","bot":"Inbox Bot","color":"#60a5fa","text":"Waiting on you"},{"t":"5:54 PM","bot":"Draft Bot","color":"#a78bfa","text":"Working"},{"t":"5:20 PM","bot":"Calendar Bot","color":"#f472b6","text":"Recently active"},{"t":"4:30 PM","bot":"Notes Bot","color":"#a3e635","text":"Recently active"},{"t":"4:00 PM","bot":"Clip Bot","color":"#facc15","text":"Recently active"},{"t":"2:40 PM","bot":"Digest Bot","color":"#4ade80","text":"Taking a break"},{"t":"2:00 PM","bot":"Travel Bot","color":"#c4b5fd","text":"Taking a break"}],"chart":{"title":"Chat messages per hour","labels":["7 AM","8 AM","9 AM","10 AM","11 AM","12 PM","1 PM","2 PM","3 PM","4 PM","5 PM","6 PM"],"values":[0,1,0,2,1,3,2,4,1,0,2,3],"sample":true},"usage":{"available":true,"sample":true,"weeklyUsedPct":42.0,"sharedNote":"Weekly limit is shared with other apps on the plan","basis":"sample","grokBotPct":18.0,"resetIso":"2026-12-14T18:00:00+00:00","resets":"Mon Dec 14, 2026, 6:00 PM UTC","byBot":[["Research Bot",8.0],["Draft Bot",4.0],["Inbox Bot",3.0],["Calendar Bot",2.0],["Notes Bot",1.0]],"checkedAt":"2026-12-07T18:00:00+00:00","checkedLabel":"Mon Dec 7, 2026, 6:00 PM UTC"},"rosterChange":{"added":[],"removed":[],"line":null},"page":{"pollMinutes":1,"refreshMode":"ondemand","countdown":false,"nextDataRefreshIso":null,"wallHint":"Refreshes when you ask"}}/*OFFICE-DATA-END*/;
 let DATA = null;
 function humanSpan(mins){
   mins = Math.round(Number(mins));
@@ -198,7 +198,7 @@ function savedPollMinutes(){
     const stored = localStorage.getItem('bot-office-page-poll-minutes');
     if(stored!=null && stored!=='') mins = Number(stored);
   }catch(e){}
-  if(!isFinite(mins)) mins = 5;
+  if(!isFinite(mins)) mins = 1;
   return Math.min(120, Math.max(1, Math.round(mins)));
 }
 function effectivePollMs(){
@@ -802,6 +802,48 @@ box(3.7,0.55,1.2,M.couch,-5.6,0.3,7.45); box(3.7,0.95,0.3,M.couch,-5.6,0.75,7.95
 box(1.0,0.2,1.0,mat(0xe6c07b),-5.6,0.55,7.3); // cushion
 function plant(x,z,s=1){ cyl(0.32*s,0.26*s,0.5*s,M.plantPot,x,0.25*s,z,14); const f1=new THREE.Mesh(new THREE.IcosahedronGeometry(0.55*s,0),M.leaf); f1.position.set(x,0.95*s,z); f1.castShadow=true; world.add(f1); const f2=new THREE.Mesh(new THREE.IcosahedronGeometry(0.38*s,0),M.leaf); f2.position.set(x+0.18*s,1.4*s,z-0.05*s); f2.castShadow=true; world.add(f2); }
 plant(-3.0,7.6); plant(7.7,7.7,1.1); plant(7.7,-7.6,1.2); plant(-1.7,-7.7,1.0); plant(-8.0,0.4,1.0);
+/* ---------- activity corner: treadmill and wall dart board in the lounge/coffee gap, ping-pong table in the desks/screen gap ---------- */
+const TREAD_C = {x:-5.1,z:-0.3};                 // treadmill, set out from the left wall
+const DART_C = {z:-2.0};                         // dart board on the left wall, in the space the treadmill freed
+const ACT_SPOTS = {
+  tread:{x:TREAD_C.x+0.55,z:TREAD_C.z,y:1.46},   // runner toward the middle of the belt (its picture is drawn offset toward the console end)
+  dart:{x:-7.0,z:DART_C.z,y:1.25},              // thrower a short distance out from the board
+  pong:[{x:3.3,z:-0.9,y:1.25},{x:7.25,z:-0.9,y:1.25}]   // right-hand player stands a little farther back
+};
+const PONG_C = {x:4.8,z:-0.9,top:0.725};
+const beltTex = (()=>{ const c=document.createElement('canvas'); c.width=128; c.height=64; const g=c.getContext('2d'); g.fillStyle='#262c3b'; g.fillRect(0,0,128,64); g.fillStyle='#3a4358'; for(let i=0;i<8;i++) g.fillRect(i*16,0,6,64); const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2,1); t.colorSpace=THREE.SRGBColorSpace; return t; })();
+{
+  const tx=TREAD_C.x, tz=TREAD_C.z, base=mat(0x2a3040), rail=mat(0x56607a);
+  box(1.7,0.12,0.74,base,tx,0.12,tz);
+  box(1.7,0.1,0.07,rail,tx,0.22,tz-0.335); box(1.7,0.1,0.07,rail,tx,0.22,tz+0.335);
+  box(1.5,0.03,0.56,new THREE.MeshStandardMaterial({map:beltTex,roughness:.8}),tx,0.195,tz,{cast:false});
+  box(0.06,0.95,0.06,rail,tx-0.78,0.65,tz-0.31); box(0.06,0.95,0.06,rail,tx-0.78,0.65,tz+0.31);
+  box(0.12,0.24,0.74,base,tx-0.78,1.1,tz);
+  box(0.02,0.16,0.5,glowMat(null,1.2,0x5eead4),tx-0.71,1.1,tz,{cast:false});
+  const tm=mat(0x2d6a8a), white=mat(0xeef2fa), T=PONG_C;
+  box(1.62,0.05,0.9,tm,T.x,0.70,T.z);
+  box(1.6,0.006,0.016,white,T.x,0.727,T.z,{cast:false});
+  [[-0.7,-0.36],[0.7,-0.36],[-0.7,0.36],[0.7,0.36]].forEach(p=>box(0.05,0.675,0.05,M.dark,T.x+p[0],0.3375,T.z+p[1]));
+  box(0.015,0.13,0.94,white,T.x,0.79,T.z,{cast:false});
+  box(0.03,0.15,0.03,M.dark,T.x,0.8,T.z-0.47); box(0.03,0.15,0.03,M.dark,T.x,0.8,T.z+0.47);
+}
+const dartTex = (()=>{ const c=document.createElement('canvas'); c.width=c.height=256; const g=c.getContext('2d');
+  const ring=(r,col)=>{ g.fillStyle=col; g.beginPath(); g.arc(128,128,r,0,Math.PI*2); g.fill(); };
+  ring(126,'#1f2433'); ring(112,'#e9e2cf'); ring(100,'#1f2433'); ring(88,'#e9e2cf'); ring(56,'#c8453b'); ring(44,'#e9e2cf'); ring(22,'#3f9a62'); ring(9,'#c8453b');
+  g.strokeStyle='rgba(20,24,36,.55)'; g.lineWidth=2; for(let i=0;i<20;i++){ const a=i*Math.PI/10; g.beginPath(); g.moveTo(128+22*Math.cos(a),128+22*Math.sin(a)); g.lineTo(128+112*Math.cos(a),128+112*Math.sin(a)); g.stroke(); }
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=4; return t; })();
+const dartBoard = new THREE.Mesh(new THREE.CircleGeometry(0.42,40),new THREE.MeshStandardMaterial({map:dartTex,roughness:.8}));
+dartBoard.rotation.y=Math.PI/2; dartBoard.position.set(-8.56,2.35,DART_C.z); world.add(dartBoard);
+const dartRim = new THREE.Mesh(new THREE.TorusGeometry(0.43,0.03,8,40),M.dark); dartRim.rotation.y=Math.PI/2; dartRim.position.copy(dartBoard.position); world.add(dartRim);
+const dartFly = new THREE.Group();
+{ const shaft=new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.018,0.26,6),mat(0xd8dde8)); shaft.rotation.z=Math.PI/2; dartFly.add(shaft);
+  const tip=new THREE.Mesh(new THREE.ConeGeometry(0.02,0.08,6),M.dark); tip.rotation.z=-Math.PI/2; tip.position.x=-0.17; dartFly.add(tip);
+  const fl=new THREE.Mesh(new THREE.ConeGeometry(0.05,0.09,4),mat(0xf2c14e)); fl.rotation.z=Math.PI/2; fl.position.x=0.15; dartFly.add(fl); }
+dartFly.visible=false; world.add(dartFly);
+const dartStuck = [0,1,2].map(()=>{ const d=dartFly.clone(); d.visible=false; world.add(d); return d; });
+const DART_HITS = [[0.10,0.06],[-0.13,-0.08],[0.03,-0.17]];
+const pongBall = new THREE.Mesh(new THREE.SphereGeometry(0.08,14,10),new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:0.55,roughness:.4}));
+pongBall.visible=false; pongBall.castShadow=true; world.add(pongBall);
 
 /* ---------- slots, routes ---------- */
 const P0=[0.2,-2.8], P1=[0.2,0.95], P3=[-3.4,0.95], RING=1.8;
@@ -971,14 +1013,14 @@ function planMove(pts,y0,y1,t0,targetDur){
   return {pts,cum,total,dur:t,t0,y0,y1,timeline};
 }
 function startMove(o,room,delay=0,si){
-  const fr=o.room, fs=SLOTS[fr][o.slot];
+  const fr=o.room; let fs=SLOTS[fr][o.slot]; const lv=o.leaving; o.leaving=null;
   release(o);
   if(si==null||si<0||si>=SLOTS[room].length) si=allocate(room,o.id);
   else occ[room][si]=o.id;
   const ts=SLOTS[room][si];
   if(RM.matches){ o.room=room; o.slot=si; o.pos.set(ts.x,ts.y,ts.z); o.move=null; dirty=true; return; }
-  const pts=roundPath(buildPath(fr,fs,room,ts)).map(p=>new THREE.Vector3(p[0],0,p[1]));
-  o.move=planMove(pts,fs.y,ts.y,tnow+delay,ROOM_DUR);
+  const pts=roundPath(lv?leavePath(o,lv,room,ts):buildPath(fr,fs,room,ts)).map(p=>new THREE.Vector3(p[0],0,p[1]));
+  o.move=planMove(pts,lv?o.pos.y:fs.y,ts.y,tnow+delay,ROOM_DUR);
   o.room=room; o.slot=si;
 }
 /* bubbles: one at a time (3 at most), pop up on a change or in rotation, hold a few seconds, fade away */
@@ -996,6 +1038,7 @@ function refill(){
 }
 function destroyOrb(id){
   const o=orbs[id]; if(!o) return;
+  if(o.act) abortAct(o);
   release(o);
   scene.remove(o.g); scene.remove(o.blob);
   if(o.el && o.el.parentNode) o.el.parentNode.removeChild(o.el);
@@ -1032,6 +1075,7 @@ function applyData(d,initial){
       o.next = tnow+20+Math.random()*20;
     } else {
       const prev=o.data; o.data=b; setBubble(o);
+      if(o.act && (b.room==='desk'||b.waiting||b.room!==o.room)) abortAct(o);   // a desk, waiting or room change ends an activity right away
       if(!initial && (prev.bubble!==b.bubble||prev.waiting!==b.waiting||prev.room!==b.room)) changedIds.push(b.id);
       if(prev.avatar!==b.avatar) loadFace(b, o.disc, o.ring, o.sphere);
       if(b.room==='desk'){
@@ -1045,6 +1089,7 @@ function applyData(d,initial){
     }
     o.halo.visible=o.oglow.visible=!!b.waiting;
   });
+  Object.values(orbs).forEach(o=>{ if(o.leaving) startMove(o,o.room,0,o.slot); });   // anyone pulled out of an activity walks back
   if(initial){ refill(); bubNext=tnow+1.0; }
   changedIds.slice().reverse().forEach(id=>{ enqueue(id,true); const o=orbs[id]; if(o.bub){ o.bub.t0=tnow-BUB.IN; o.bub.fresh=false; o.bub.kill=null; } });
   if(changedIds.length) bubNext=Math.min(bubNext,tnow+0.4);
@@ -1173,6 +1218,96 @@ addEventListener('pointerdown',e=>{
   closePops();
 }, true);
 
+/* ---------- activities: idle bots (not at desks, not waiting) drop by the treadmill, the dart board or the ping-pong table for about a minute ---------- */
+const ACT = {GAP_MIN:20, GAP_MAX:60, DUR:60, MAX_BOTS:4, next:20+Math.random()*40, pongUntil:0, pongStart:0};
+const TREAD_IN=[-3.4,-1.0];
+function actApproach(kind,idx){   // points from the walkway hub P0 to the spot (spot excluded)
+  if(kind==='tread') return [[TREAD_IN[0],-2.8],[TREAD_IN[0],TREAD_C.z]];
+  if(kind==='dart') return [[-3.4,-2.8],[-3.4,DART_C.z]];
+  return idx===0 ? [[0.2,-0.9]] : [[0.2,0.4],[ACT_SPOTS.pong[1].x,0.4]];
+}
+function actRoute(kind,idx,room,s){ return [...routeToHub(room,s),...actApproach(kind,idx)]; }
+function actToHub(lv){ const [k,i]=lv.split(':'); return [...actApproach(k,+i)].reverse().concat([P0]); }
+function leavePath(o,lv,room,ts){
+  const head=lv==='mid'?[]:actToHub(lv);
+  return cleanPath([[o.pos.x,o.pos.z],...head,P0,...routeToHub(room,ts).reverse(),[ts.x,ts.z]]);
+}
+function actMove(o,pts,y0,end){
+  const v=roundPath(pts).map(p=>new THREE.Vector3(p[0],0,p[1]));
+  let len=0; for(let i=1;i<v.length;i++) len+=v[i].distanceTo(v[i-1]);
+  o.move=planMove(v,y0,end.y,tnow,Math.max(3.5,Math.min(9,len/1.15)));
+  o.move.end=end;
+  if(!isFinite(o.move.dur)||!v.every(p=>isFinite(p.x+p.z))){ o.move=null; o.pos.set(end.x,end.y,end.z); }
+}
+function startAct(o,kind,idx){
+  const fs=SLOTS[o.room][o.slot], spot=kind==='pong'?ACT_SPOTS.pong[idx]:ACT_SPOTS[kind];
+  const pts=cleanPath([[fs.x,fs.z],...actRoute(kind,idx,o.room,fs),[spot.x,spot.z]]);
+  o.act={kind,idx,state:'go',pts:pts.map(p=>p.slice())};
+  actMove(o,pts,fs.y,spot);
+}
+function endAct(o){
+  const a=o.act, fs=SLOTS[o.room][o.slot], spot=a.kind==='pong'?ACT_SPOTS.pong[a.idx]:ACT_SPOTS[a.kind];
+  a.state='back';
+  actMove(o,cleanPath(a.pts.slice().reverse().map(p=>p.slice())),spot.y,fs);
+}
+function abortAct(o){   // leave at once: the caller starts the walk to the desk (or back to the room)
+  const a=o.act; if(!a) return;
+  o.leaving = a.state==='do' ? a.kind+':'+a.idx : 'mid';
+  o.act=null;
+  if(a.kind==='pong') Object.values(orbs).forEach(p=>{ if(p!==o && p.act && p.act.kind==='pong'){ p.leaving=p.act.state==='do'?'pong:'+p.act.idx:'mid'; p.act=null; } });
+}
+function pongPair(){ const a=Object.values(orbs).filter(o=>o.act&&o.act.kind==='pong'); return a.length===2 ? a : null; }
+function pongBallT(){ return ACT.pongStart ? ((tnow-ACT.pongStart)*0.75)%2 : 0; }
+function actCands(){
+  return Object.values(orbs).filter(o=>{
+    if(o.act||o.move||o.leaving||!o.room||o.room==='desk'||o.data.room!==o.room||o.data.waiting||o.id===selectedId) return false;
+    const s=SLOTS[o.room][o.slot]; return s && Math.hypot(o.pos.x-s.x,o.pos.z-s.z)<0.05;
+  });
+}
+function actTick(){
+  if(RM.matches) return;
+  const all=Object.values(orbs);
+  all.forEach(o=>{ const a=o.act; if(!a) return;
+    if(a.state==='go' && !o.move){ a.state='do'; if(a.kind!=='pong') a.until=tnow+ACT.DUR; }
+    else if(a.state==='back' && !o.move){ o.act=null; o.next=tnow+20+Math.random()*20; }
+  });
+  all.forEach(o=>{ if(o.act && o.act.kind!=='pong' && o.act.state==='do' && tnow>o.act.until) endAct(o); });
+  const pp=all.filter(o=>o.act&&o.act.kind==='pong');
+  if(pp.length===2 && pp.every(o=>o.act.state==='do')){
+    if(!ACT.pongUntil){ ACT.pongUntil=tnow+ACT.DUR; ACT.pongStart=tnow; }
+    else if(tnow>ACT.pongUntil){ pp.forEach(endAct); ACT.pongUntil=0; ACT.pongStart=0; }
+  } else if(pp.length===0){ ACT.pongUntil=0; ACT.pongStart=0; }
+  if(tnow<ACT.next) return;
+  ACT.next=tnow+ACT.GAP_MIN+Math.random()*(ACT.GAP_MAX-ACT.GAP_MIN);
+  const busy=all.filter(o=>o.act).length; if(busy>=ACT.MAX_BOTS) return;
+  const c=actCands().sort(()=>Math.random()-0.5);
+  const opts=[]; if(c.length>=1 && !all.some(o=>o.act&&o.act.kind==='tread')) opts.push('tread');
+  if(c.length>=1 && !all.some(o=>o.act&&o.act.kind==='dart')) opts.push('dart');
+  if(c.length>=2 && busy<=ACT.MAX_BOTS-2 && pp.length===0) opts.push('pong');
+  if(!opts.length) return;
+  const pick=opts[Math.floor(Math.random()*opts.length)];
+  if(pick==='tread'||pick==='dart') startAct(c[0],pick,0); else { startAct(c[0],'pong',0); startAct(c[1],'pong',1); }
+}
+function actAnimate(){
+  const pr=pongPair(), playing=!!(pr && ACT.pongStart && pr.every(o=>o.act.state==='do'));
+  pongBall.visible=playing;
+  if(playing){
+    const bt=pongBallT(), tri=bt<1?bt:2-bt, xa=PONG_C.x-0.7, xb=PONG_C.x+0.7;
+    pongBall.position.set(xa+(xb-xa)*tri, PONG_C.top+0.075+0.45*Math.abs(Math.cos(Math.PI*tri)), PONG_C.z+Math.sin(bt*3.1)*0.08);
+  }
+  if(Object.values(orbs).some(o=>o.act&&o.act.kind==='tread'&&o.act.state==='do')) beltTex.offset.x=-((tnow*0.6)%1);
+  const d=Object.values(orbs).find(o=>o.act&&o.act.kind==='dart'&&o.act.state==='do');
+  dartFly.visible=false;
+  if(!d){ dartStuck.forEach(m=>m.visible=false); ACT.dartT0=null; return; }
+  if(ACT.dartT0==null) ACT.dartT0=tnow;
+  const cyc=2.6, el=tnow-ACT.dartT0, k=Math.floor(el/cyc)%3, u=(el%cyc)/cyc;   // one throw every 2.6 s, 3 darts stay on the board
+  dartStuck.forEach((m,i)=>{ m.visible = i<k || (i===k && u>=0.45); if(m.visible){ m.position.set(-8.42,2.35+DART_HITS[i][1],DART_C.z+DART_HITS[i][0]); } });
+  if(u>=0.22 && u<0.45){
+    const f=(u-0.22)/0.23, h=DART_HITS[k];
+    dartFly.visible=true;
+    dartFly.position.set(-6.6+(-8.42+6.6)*f, 1.75+(2.35+h[1]-1.75)*f+0.35*Math.sin(Math.PI*f), DART_C.z+h[0]*f);
+  }
+}
 const v3=new THREE.Vector3(), q=new THREE.Quaternion();
 let dirty=true, last=performance.now(), acc=0, frames=0, slowCount=0;
 function updateOrb(o,dt,animated){
@@ -1180,7 +1315,7 @@ function updateOrb(o,dt,animated){
   if(m){
     const u=tnow-m.t0;
     if(u<=0){ /* waiting to depart */ }
-    else if(u>=m.dur){ const s=SLOTS[o.room][o.slot]; o.pos.set(s.x,s.y,s.z); o.move=null; o.next=tnow+20+Math.random()*20; }
+    else if(u>=m.dur){ const s=m.end||SLOTS[o.room][o.slot]; o.pos.set(s.x,s.y,s.z); o.move=null; o.next=tnow+20+Math.random()*20; }
     else {
       let ev=m.timeline[m.timeline.length-1];
       for(const e of m.timeline) if(u<e.t1){ ev=e; break; }
@@ -1192,7 +1327,7 @@ function updateOrb(o,dt,animated){
       const bob=(animated&&ev.kind==='walk')?Math.abs(Math.sin(tnow*2.8+o.phase))*0.035:0;
       o.pos.y=m.y0+(m.y1-m.y0)*(dist/(m.total||1))+bob;
     }
-  } else if(animated && o.room!=='desk' && tnow>o.next && !RM.matches){
+  } else if(animated && o.room!=='desk' && !o.act && tnow>o.next && !RM.matches){
     const free=[]; SLOTS[o.room].forEach((s,i)=>{ if(!occ[o.room][i]) free.push(i); });
     if(free.length){
       const to=free[Math.floor(Math.random()*free.length)];
@@ -1210,7 +1345,12 @@ function updateOrb(o,dt,animated){
   let dx=0,dz=0,dy=0;
   if(animated && !o.move){
     const t=tnow+o.phase;
-    if(o.room==='desk'){ dy=Math.sin(t*2.4)*0.016*(0.5+0.5*Math.sin(t*0.35)); }
+    if(o.act && o.act.state==='do'){
+      if(o.act.kind==='tread'){ dy=Math.abs(Math.sin(t*7))*0.07; dx=Math.sin(t*3.5)*0.03; }
+      else if(o.act.kind==='dart'){ const cyc=2.6, u=ACT.dartT0==null?0:((tnow-ACT.dartT0)%cyc)/cyc; const th=u<0.22?Math.sin(Math.PI*u/0.22):0; dx=-0.16*th; dy=0.05*th; }
+      else { const bt=pongBallT(), dd=o.act.idx===0?Math.min(bt,2-bt):Math.abs(bt-1), pu=Math.max(0,1-dd*4); dz=Math.sin(t*2.3)*0.14; dx=pu*0.12*(o.act.idx===0?1:-1); dy=pu*0.09; }
+    }
+    else if(o.room==='desk'){ dy=Math.sin(t*2.4)*0.016*(0.5+0.5*Math.sin(t*0.35)); }
     else if(o.room==='screen'){ dy=Math.sin(t*0.7)*0.03; dx=Math.sin(t*0.22)*0.07; }
     else if(o.room==='coffee'){ dx=Math.sin(t*0.18)*0.18; dz=Math.cos(t*0.15)*0.18; dy=Math.sin(t*0.45)*0.025; }
     else { dx=Math.sin(t*0.10)*0.12; dz=Math.cos(t*0.08)*0.12; dy=Math.sin(t*0.25)*0.035; }
@@ -1342,7 +1482,8 @@ function frame(){
   tnow = (t-now0)/1000;
   const moving = Object.values(orbs).some(o=>o.move);
   const draw = animated || dirty || moving;
-  if(draw){ Object.values(orbs).forEach(o=>updateOrb(o,dt,animated)); placeAll(dt); }
+  if(animated) actTick();
+  if(draw){ Object.values(orbs).forEach(o=>updateOrb(o,dt,animated)); actAnimate(); placeAll(dt); }
   project(dt);
   if(!draw) return;
   renderer.render(scene,camera);
@@ -1352,7 +1493,7 @@ function frame(){
   if(acc>2){ const fps=frames/acc; acc=0; frames=0; if(fps<26){ slowCount++; if(slowCount>=2 && dpr>0.6){ dpr=Math.max(0.6,dpr-0.25); renderer.setPixelRatio(dpr); renderer.setSize(W,H,false); slowCount=0; } } else slowCount=0; }
 }
 addEventListener('resize',layout);
-RM.addEventListener?.('change',()=>{ Object.values(orbs).forEach(o=>{ o.move=null; const s=SLOTS[o.room][o.slot]; o.pos.set(s.x,s.y,s.z); }); dirty=true; });
+RM.addEventListener?.('change',()=>{ Object.values(orbs).forEach(o=>{ o.act=null; o.leaving=null; o.move=null; const s=SLOTS[o.room][o.slot]; o.pos.set(s.x,s.y,s.z); }); dirty=true; });
 layout(); applyTheme(); applyData(DATA,true); requestAnimationFrame(frame);
 let pollTimer=null;
 function armPoll(){
@@ -1363,7 +1504,7 @@ function armPoll(){
 }
 window.__officeApply = ()=>{ drawChart(); drawUsage(); refreshLastKey=null; drawRefresh(); applyData(DATA,false); armPoll(); dirty=true; };
 window.__officeRetune = ()=>{ refreshLastKey=null; drawRefresh(); armPoll(); dirty=true; };
-window.__office = {orbs,camera,scene,renderer,S,BUB,bq,SLOTS,deskGroups,OS,get tnow(){return tnow;},get mode(){return refreshMode();},get pollMs(){return effectivePollMs();},roomRules(){return ROOM_INFO;},THREE};
+window.__office = {ACT,abortAct,startAct,orbs,camera,scene,renderer,S,BUB,bq,SLOTS,deskGroups,OS,get tnow(){return tnow;},get mode(){return refreshMode();},get pollMs(){return effectivePollMs();},roomRules(){return ROOM_INFO;},THREE};
 window.__office.usage = {countdown:usageCountdown, draw:drawUsage, screen:usageScreen, canvas:usageCanvas};
 window.__office.pops = POPS; window.__office.wallScreen = wallScreen;
 window.__office.refresh = {draw:drawRefresh, screen:refreshScreen, canvas:refreshCanvas};

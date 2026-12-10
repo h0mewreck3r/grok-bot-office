@@ -29,7 +29,7 @@
       "screenMaxMinutes": 180,
       "coffeeMaxMinutes": 360
     },
-    "pagePollMinutes": 5,
+    "pagePollMinutes": 1,
     "openRequestWorkingMinutes": 30,
     "homeHref": null,
     "homeLabel": null
@@ -429,7 +429,7 @@
     "line": null
   },
   "page": {
-    "pollMinutes": 5,
+    "pollMinutes": 1,
     "refreshMode": "ondemand",
     "countdown": false,
     "nextDataRefreshIso": null,
