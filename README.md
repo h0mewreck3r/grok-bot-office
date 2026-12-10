@@ -12,7 +12,15 @@ This office is one floor, built for **fewer than 20 bots**. Past that, extra bot
 
 ## Install
 
-The template is meant to be imported from [grok-bot.directory](https://grok-bot.directory). Adding it makes a copy on your account. This repo does not include anyone else's logins or chat history.
+The [grok-bot.directory](https://grok-bot.directory) listing is being re-published. Meanwhile, build the bot from this repo. This repo does not include anyone else's logins or chat history.
+
+### Build it from this repo
+
+Paste this into a brand-new Grok Bot:
+
+```text
+Set yourself up as Bot Office from https://github.com/h0mewreck3r/grok-bot-office: use bot/persona.md as your description, save bot/skills/build-office and bot/skills/refresh-office as skills, then run build-office. Only add the timed refresh from bot/routines/refresh.txt if I ask.
+```
 
 Source: https://github.com/h0mewreck3r/grok-bot-office
 
